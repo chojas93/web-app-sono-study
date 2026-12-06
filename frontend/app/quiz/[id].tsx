@@ -12,6 +12,7 @@ import { buildQuiz, QuizMode, shuffle } from "@/src/data/quiz";
 import { slides } from "@/src/data/slides";
 import type { Question } from "@/src/data/types";
 import { useProgress } from "@/src/store/progress";
+import { getQuizSession, type QuizSession, saveQuizSession } from "@/src/store/quiz-sessions";
 import { fonts, makeStyles, radius, spacing, useTheme } from "@/src/theme";
 
 function prepare(qs: Question[]) {
@@ -69,12 +70,50 @@ export default function QuizScreen() {
 
   // Saved misses load from device storage asynchronously; rebuild once they arrive (before any answer).
   useEffect(() => {
+    if (resumed.current) return;
     if (loaded && (config.mode === "weak" || config.topicIds[0] === "missed")) setQuestions(load());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded]);
 
+  // Continue where you left off: unfinished quizzes are saved after every answer.
+  const sessionKey = `${recordId}|${tp ?? ""}|${mp ?? ""}`;
+  const [pending, setPending] = useState<QuizSession | null>(null);
+  const sessionReady = useRef(false); // don't save until we've checked for a saved session
+  const resumed = useRef(false);
+  useEffect(() => {
+    getQuizSession(sessionKey).then((s) => {
+      if (s?.questions?.length && (s.index > 0 || s.submitted)) setPending(s);
+      sessionReady.current = true;
+    });
+  }, [sessionKey]);
+  useEffect(() => {
+    if (!sessionReady.current || pending) return;
+    if (finished) {
+      saveQuizSession(sessionKey, null);
+      return;
+    }
+    if (index === 0 && !submitted) return;
+    saveQuizSession(sessionKey, { questions, index, score, submitted, selected, missedIds: missed.map((m) => m.id), at: new Date().toISOString() });
+  }, [sessionKey, questions, index, score, submitted, selected, missed, finished, pending]);
+
+  const continueSession = () => {
+    if (!pending) return;
+    resumed.current = true;
+    setQuestions(pending.questions);
+    setIndex(Math.min(pending.index, pending.questions.length - 1));
+    setScore(pending.score);
+    setSubmitted(pending.submitted);
+    setSelected(pending.selected);
+    setMissed(pending.questions.filter((x) => pending.missedIds.includes(x.id)));
+    setPending(null);
+  };
+  const startOver = () => {
+    saveQuizSession(sessionKey, null);
+    setPending(null);
+  };
+
   if (!topic && !isMock && !isMidterm) return <StackHeader title="Topic not found" />;
-  if (questions.length === 0)
+  if (questions.length === 0 && !pending)
     return (
       <View style={styles.root} testID="quiz-empty">
         <StackHeader title={title} subtitle={subtitle} />
@@ -105,6 +144,7 @@ export default function QuizScreen() {
     setSubmitted(false);
   };
   const retry = () => {
+    saveQuizSession(sessionKey, null);
     setQuestions(load());
     setIndex(0);
     setSelected(null);
@@ -147,7 +187,27 @@ export default function QuizScreen() {
     );
   }
 
-  const correct = submitted && selected === q.answer;
+  const correct = submitted && !!q && selected === q.answer;
+
+  if (pending) {
+    const answered = pending.index + (pending.submitted ? 1 : 0);
+    return (
+      <View style={styles.root} testID="quiz-resume-prompt">
+        <StackHeader title={title} subtitle={subtitle} />
+        <View style={styles.content}>
+          <Animated.View entering={FadeInDown} style={styles.resumeCard}>
+            <Ionicons name="bookmark" size={36} color={accent} />
+            <Text style={styles.question}>Continue where you left off?</Text>
+            <Text style={styles.explain} testID="quiz-resume-info">
+              You answered {answered} of {pending.questions.length} questions · score {pending.score}/{answered}
+            </Text>
+            <Button testID="quiz-resume-continue" label={`Continue from question ${Math.min(pending.index + 1, pending.questions.length)}`} icon="play" onPress={continueSession} />
+            <Button testID="quiz-resume-restart" label="Start from the beginning" icon="refresh" variant="ghost" onPress={startOver} />
+          </Animated.View>
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.root} testID="quiz-screen">
@@ -234,6 +294,7 @@ const useStyles = makeStyles((c) => ({
   progressRow: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingHorizontal: spacing.lg, paddingTop: spacing.md },
   counter: { fontFamily: fonts.display, fontSize: 16, fontWeight: "500", color: c.onSurface },
   content: { padding: spacing.lg, gap: spacing.md },
+  resumeCard: { gap: spacing.md, alignItems: "stretch", padding: spacing.xl, borderRadius: radius.lg, backgroundColor: c.surfaceSecondary, borderWidth: 1, borderColor: c.border },
   qImage: { width: "100%", height: 220, borderRadius: radius.md, backgroundColor: "#000000" },
   qDiagram: { height: 300, backgroundColor: "#FFFFFF" },
   zoomHint: { position: "absolute", right: spacing.sm, bottom: spacing.sm, flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: "rgba(0,0,0,0.6)", borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: 4 },

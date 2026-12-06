@@ -280,4 +280,6 @@ export const extraSlides = {
   x_msk_297: require("../../assets/slides/x_msk_297.jpg"),
   x_msk_298: require("../../assets/slides/x_msk_298.jpg"),
   x_male_299: require("../../assets/slides/x_male_299.jpg"),
+  x_gi_hernia_5: require("../../assets/slides/x_gi_hernia_5.jpg"),
+  x_gi_hernia_6: require("../../assets/slides/x_gi_hernia_6.jpg"),
 };

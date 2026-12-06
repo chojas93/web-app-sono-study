@@ -1,0 +1,28 @@
+{
+  "summary": "Frontend-only Playwright test at 390x844 of the Chapter 10 hernia section and quiz resume. HERNIAS PASSED: /topic/gi shows 'Abdominal Wall Hernias' (section-card-gi-s11) as the last of 11 sections, with all 10 points. Its 2 diagrams ('Common hernia sites…', 'Parts of a hernia…') open in slide-viewer, and next/close work. section-speak-gi-s11 loads gi-s11.mp3 (HTTP 206) and switches to the stop icon. Bookmark and mark-read save to progress, and the 'My sketches' row is there. Home search finds 'spigelian' (1 hit, gi-s11) and 'hernia' (5 hits, gi-s11 first). QUIZ RESUME PASSED for the chapter quiz (/quiz/liver). After 3 answers and going back, re-opening shows quiz-resume-prompt with 'You answered 3 of 20 questions · score 0/3'. The prompt survives a full reload. The spleen quiz has no prompt. Continue resumes at 4/20 with the same question and option order, and the final score equals the saved score plus later answers (5/20 and 7/20 checked). Best score and history are recorded. Start from the beginning clears the session, gives 1/20, and re-opening shows no prompt. Leaving after submitting the last question shows the prompt ('Continue from question 20'), and Continue shows the answered question with its explanation and 'See results'. Finishing clears the session (no prompt), and Retry starts fresh with no saved session. Resume also works for image, textbook (60 questions), label, mock exam (25), midterm (all and section) and weak spots. Sessions are kept per quiz: liver:image, liver:book, liver:label, mock:25|topics, midterm|all, weak|liver|weak. REGRESSION PASSED: explanations, midterm per-option explanations (4 quiz-option-why), results and best score, the score history entry, read-aloud, and the sketch row. ONE BUG (minor edge case): in a weak-spot or missed-midterm review, if every missed question is answered correctly and the user leaves before the results, re-opening shows quiz-empty instead of the resume prompt. The saved session is then stuck in storage. Note: the midterm URL in the request (topics=Spleen%20Quiz) is wrong; the real key is 'Spleen', which works.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Quiz resume, weak/missed review", "issue": "In app/quiz/[id].tsx, the 'questions.length === 0' early return (line ~116, quiz-empty) runs before the 'if (pending)' resume prompt (line ~192). In a weak-spot review (or midterm topics=missed), answering every missed question correctly empties progress.missed, so the rebuilt quiz has 0 questions. If the user then leaves before 'See results', re-opening shows 'No missed questions' instead of the prompt. The saved session (and its result) is never offered or cleared. Reproduced: liver weak quiz with 3/3 correct, last one submitted, left, reopened gives quiz-empty with prompt=0.", "testID": "quiz-empty / quiz-resume-prompt", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [".screenshots/h1.jpg", ".screenshots/r1.jpg", ".screenshots/l1.jpg", ".screenshots/w1.jpg"],
+  "action_items": [
+    "In app/quiz/[id].tsx, render the pending resume prompt before the questions.length === 0 empty state (or check pending first), so weak and missed sessions can still be continued or finished after all misses are cleared. Alternatively, delete the session when the rebuilt quiz is empty.",
+    "Optional: unfinished sessions are never cleaned up (e.g. a mock session for each topic set, or weak sessions whose question pool changed). Consider removing sessions older than N days."
+  ],
+  "critical_code_review_comments": [
+    "quiz/[id].tsx: sessionReady is a ref set asynchronously and does not trigger a re-render. If the user answers before getQuizSession resolves, the first save is skipped until the next state change. This is harmless in practice because localStorage is fast.",
+    "Searching for 'hernia' also returns gi-s10 'Anterior Abdominal Wall', which already has hernia images ('Common abdominal wall hernia locations', 'Diagram of abdominal wall hernial sac'). There is some content overlap with the new s11, but it is acceptable."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (no backend by design)", "frontend": "96%"},
+  "seed_data_creation": "None; only browser localStorage in Playwright contexts",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "localStorage sono_study_quiz_sessions_v1 is double-encoded JSON (JSON.parse twice). Session key format: `${recordId}|${topics ?? ''}|${mode ?? ''}`, e.g. 'liver||', 'liver:image||image', 'weak|liver|weak', 'midterm|all|'. To pick correct or wrong answers in tests, read session.questions[i].answer (options are already shuffled). Midterm section keys are 'all', 'Spleen', 'Pancreas', 'Gallbladder and Bile Duct', 'Liver', and 'missed'. Wait at least 600ms after Next before reading quiz-question-text, because the FadeInDown animation can return the old text.",
+  "rca_of_issue": "Weak-review resume edge case: the render order in quiz/[id].tsx returns quiz-empty whenever questions is empty. The weak quiz is rebuilt from progress.missed once progress loads, so after all misses are fixed the list is empty and the pending prompt is never reached. Mitigation: move the 'if (pending)' block above the empty check, which needs the accent and title values that are already computed."
+}

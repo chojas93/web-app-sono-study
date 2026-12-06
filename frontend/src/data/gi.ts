@@ -107,6 +107,21 @@ export const gi: RawTopic = {
         "Hernias — linear transducer & standoff pad; Valsalva shows movement; complications: incarceration, strangulation, ischemia.",
       ],
     },
+    {
+      title: "Abdominal Wall Hernias",
+      points: [
+        "Scanning — high-frequency linear transducer with a standoff pad; Valsalva shows the hernia move and change in size.",
+        "Look for bowel content and peristalsis inside the hernia; appearance varies with what the sac contains.",
+        "A hernia has three parts: the sac, the contents of the sac, and the structures contained within the sac.",
+        "Complications: incarceration, strangulation and ischemia of the trapped bowel.",
+        "Inguinal hernia — bowel protrudes into the groin (direct or indirect); 75% of all hernias; may reach the scrotum or labia (see Chapter 13).",
+        "Femoral hernia — abdominal contents protrude through the femoral canal, medial to the femoral vein and inferior to the inguinal ligament.",
+        "Umbilical hernia — ventral hernia into the umbilicus; most common ventral hernia; called paraumbilical in adults.",
+        "Incisional hernia — ventral hernia into a surgical incision site; a parastomal hernia is an incisional hernia next to a stoma.",
+        "Linea alba (epigastric) hernia — bowel through the linea alba fascia, midline between the sternum and umbilicus.",
+        "Spigelian hernia — bowel through the spigelian fascia in the lower one-fourth of the rectus muscle, between the umbilicus and symphysis pubis.",
+      ],
+    },
   ],
   flashcards: [
     ["Retroperitoneal portions of the GI tract", "Duodenum, ascending colon, descending colon."],

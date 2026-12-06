@@ -122,6 +122,7 @@ export const noteAudio: Record<string, number> = {
   "gi-s8": require("../../assets/audio/gi-s8.mp3"),
   "gi-s9": require("../../assets/audio/gi-s9.mp3"),
   "gi-s10": require("../../assets/audio/gi-s10.mp3"),
+  "gi-s11": require("../../assets/audio/gi-s11.mp3"),
   "chest-s1": require("../../assets/audio/chest-s1.mp3"),
   "chest-s2": require("../../assets/audio/chest-s2.mp3"),
   "chest-s3": require("../../assets/audio/chest-s3.mp3"),

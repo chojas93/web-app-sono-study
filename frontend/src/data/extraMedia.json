@@ -1395,6 +1395,20 @@
     "caption": "Longitudinal appendix ultrasound image",
     "kind": "sonogram",
     "quiz": false
+   },
+   {
+    "section": "Abdominal Wall Hernias",
+    "key": "x_gi_hernia_5",
+    "caption": "Common hernia sites: umbilical, incisional, inguinal, femoral",
+    "kind": "diagram",
+    "quiz": false
+   },
+   {
+    "section": "Abdominal Wall Hernias",
+    "key": "x_gi_hernia_6",
+    "caption": "Parts of a hernia: sac, neck, coverings and contents",
+    "kind": "diagram",
+    "quiz": false
    }
   ],
   "imageCards": [
