@@ -142,6 +142,17 @@ export const gi: RawTopic = {
     ["Most common site of Crohn disease", "Terminal ileum."],
     ["Most common site of diverticulitis", "Sigmoid colon (LLQ pain)."],
     ["Most common extrapelvic site of endometriosis", "Anterior abdominal wall (C-section scar)."],
+    ["Inguinal hernia — location?", "Groin; may extend into the scrotum or labia. Direct or indirect. 75% of all hernias."],
+    ["Femoral hernia — location?", "Through the femoral canal: medial to the femoral vein, inferior to the inguinal ligament."],
+    ["Umbilical hernia — location?", "Umbilicus. Most common ventral hernia; called paraumbilical in adults."],
+    ["Incisional hernia — location?", "Surgical incision site (ventral hernia). Next to a stoma = parastomal hernia."],
+    ["Linea alba (epigastric) hernia — location?", "Midline through the linea alba fascia, between the sternum and umbilicus."],
+    ["Spigelian hernia — location?", "Through the spigelian fascia, lower one-fourth of the rectus muscle, between the umbilicus and symphysis pubis."],
+    ["Most common hernia overall", "Inguinal hernia (75% of all hernias)."],
+    ["Three parts of a hernia", "The sac, the contents of the sac, and the structures contained within the sac."],
+    ["Technique that shows a hernia move and change size", "Valsalva maneuver (with a high-frequency linear transducer and standoff pad)."],
+    ["Complications of abdominal wall hernias", "Incarceration, strangulation and ischemia of the trapped bowel."],
+
   ],
   quiz: [
     {
