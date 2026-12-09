@@ -245,6 +245,61 @@ export const gi: RawTopic = {
       answer: 0,
       explanation: "Valsalva demonstrates movement and change in size of a hernia.",
     },
+    {
+      q: "Which is the most common type of hernia overall?",
+      options: ["Inguinal", "Umbilical", "Femoral", "Spigelian"],
+      answer: 0,
+      explanation: "Inguinal hernias make up about 75% of all hernias.",
+    },
+    {
+      q: "A hernia that protrudes through the femoral canal lies:",
+      options: ["Medial to the femoral vein, inferior to the inguinal ligament", "Lateral to the femoral artery, superior to the inguinal ligament", "At the umbilicus", "Through the linea alba"],
+      answer: 0,
+      explanation: "Femoral hernias pass through the femoral canal, medial to the femoral vein and below the inguinal ligament.",
+    },
+    {
+      q: "The most common ventral hernia is the:",
+      options: ["Umbilical hernia", "Incisional hernia", "Linea alba hernia", "Spigelian hernia"],
+      answer: 0,
+      explanation: "Umbilical hernia is the most common ventral hernia (called paraumbilical in adults).",
+    },
+    {
+      q: "A hernia through the spigelian fascia occurs:",
+      options: ["In the lower one-fourth of the rectus muscle, between the umbilicus and symphysis pubis", "In the midline between the sternum and umbilicus", "Through the femoral canal", "At a surgical incision site"],
+      answer: 0,
+      explanation: "Spigelian hernias pass through the spigelian fascia in the lower quarter of the rectus muscle.",
+    },
+    {
+      q: "A midline hernia between the sternum and umbilicus is a(n):",
+      options: ["Linea alba (epigastric) hernia", "Spigelian hernia", "Inguinal hernia", "Femoral hernia"],
+      answer: 0,
+      explanation: "Linea alba (epigastric) hernias push through the linea alba fascia in the upper midline.",
+    },
+    {
+      q: "A hernia that develops next to a stoma is called a(n):",
+      options: ["Parastomal hernia", "Paraumbilical hernia", "Spigelian hernia", "Indirect inguinal hernia"],
+      answer: 0,
+      explanation: "A parastomal hernia is an incisional hernia beside a stoma.",
+    },
+    {
+      q: "An inguinal hernia may extend into the:",
+      options: ["Scrotum or labia", "Femoral canal", "Umbilicus", "Rectus sheath above the umbilicus"],
+      answer: 0,
+      explanation: "Inguinal hernias protrude into the groin and can reach the scrotum or labia.",
+    },
+    {
+      q: "Which is NOT one of the three parts of a hernia?",
+      options: ["Fascial defect lining", "Sac", "Contents of the sac", "Structures contained within the sac"],
+      answer: 0,
+      explanation: "A hernia has a sac, the contents of the sac, and the structures contained within the sac.",
+    },
+    {
+      q: "Which is a complication of an abdominal wall hernia?",
+      options: ["Strangulation", "Intussusception", "Pneumatosis", "Volvulus of the stomach"],
+      answer: 0,
+      explanation: "Complications include incarceration, strangulation and ischemia of the trapped bowel.",
+    },
+
   ],
   mnemonics: [
     { title: "HPS measurements", device: "“3 & 17 — the Pylorus is stuck”", meaning: "Muscle ≥ 3 mm thick; channel ≥ 17 mm long." },

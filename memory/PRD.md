@@ -84,3 +84,4 @@ Build the same study guide app as "slide-study-1" from 5 PDFs (Abdominal Sonogra
 - GI chapter 10: new notes section gi-s11 "Abdominal Wall Hernias" (Table 10-2, 3rd ed.) with diagrams x_gi_hernia_5/6 (quiz:false) + narration gi-s11.mp3 (fable voice).
 - Quiz resume: src/store/quiz-sessions.ts (key sono_study_quiz_sessions_v1, per recordId|topics|mode); quiz screen shows quiz-resume-prompt with quiz-resume-continue / quiz-resume-restart; session saved after each answer, cleared on finish/retry/start over.
 - Hernia flashcards: 10 cards appended to GI deck (gi-c19..gi-c28).
+- Hernia quiz: 9 MCQs appended to GI chapter quiz (options shuffled at runtime).
