@@ -1,5 +1,5 @@
 import { type ComponentRef, useMemo, useRef, useState } from "react";
-import { PanResponder, Pressable, Text, View } from "react-native";
+import { type GestureResponderEvent, PanResponder, Pressable, Text, View } from "react-native";
 import Svg, { Line, Path } from "react-native-svg";
 
 import { Ionicons, PressableScale } from "@/src/components/ui";
@@ -11,49 +11,67 @@ import { eraseAt, INKS, ring, toPath } from "@/src/utils/ink";
 // Lined paper stays white in both themes so ink colours always read the same.
 const PAPER = "#FFFFFF";
 const RULE = "#DCE6F2";
-const PEN = 3;
 const ERASER = 26;
 const LINE_GAP = 56;
+const PEN_SIZES = [
+  { w: 2, label: "Thin" },
+  { w: 3.5, label: "Medium" },
+  { w: 6, label: "Thick" },
+];
+// Translucent marker: drawn under the ink so writing stays readable.
+const HIGHLIGHT = "rgba(255, 214, 0, 0.4)";
+const HIGHLIGHT_W = 22;
+const isHighlight = (s: Stroke) => s.color === HIGHLIGHT;
+
+type Mode = "pen" | "highlight" | "erase";
+type Touch = GestureResponderEvent;
 
 // Handwriting pad for one notes section (tablets): write with a stylus or finger beside the material.
 export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing: (drawing: boolean) => void }) {
-  const { ink, setInk } = useMyNotes();
+  const { ink, setInk, inkPrefs, setInkPrefs } = useMyNotes();
   const { colors } = useTheme();
   const styles = useStyles();
   const note: InkNote = ink[sectionId] ?? { strokes: [], h: INK_DEFAULT_H };
   const [color, setColor] = useState(INKS[0]);
-  const [erasing, setErasing] = useState(false);
+  const [mode, setMode] = useState<Mode>("pen");
   const [live, setLive] = useState<Stroke | null>(null);
   const [width, setWidth] = useState(0);
 
   const box = useRef({ x: 0, y: 0, scale: 1 });
   const padRef = useRef<ComponentRef<typeof View>>(null);
   const pts = useRef<number[][]>([]);
-  const state = useRef({ note, color, erasing });
-  state.current = { note, color, erasing };
+  const touchId = useRef<number | undefined>(undefined);
+  const lastPointer = useRef<string | undefined>(undefined); // "pen" | "touch" | "mouse" from the pointer event
+  const brush = mode === "highlight" ? { color: HIGHLIGHT, width: HIGHLIGHT_W } : { color, width: inkPrefs.size };
+  const state = useRef({ note, brush, mode, stylusOnly: inkPrefs.stylusOnly });
+  state.current = { note, brush, mode, stylusOnly: inkPrefs.stylusOnly };
   const history = useRef<Stroke[][]>([]);
   const work = useRef<Stroke[]>(note.strokes); // strokes while erasing (saved on pen-up)
 
-  // Touch position inside the pad. The pad's screen offset is fixed at pen-down (the page can't scroll while
-  // drawing), then moves use pageX/pageY — Android tablets report jumpy locationX/Y during a move.
-  type Touch = { nativeEvent: { locationX: number; locationY: number; pageX: number; pageY: number } };
+  // Stylus only: fingers and resting palms are ignored (and can scroll the page). A pen or mouse still writes.
+  const accepts = () => !state.current.stylusOnly || lastPointer.current !== "touch";
+
+  // The pad's screen offset is fixed at pen-down (the page can't scroll while drawing), then moves use
+  // pageX/pageY of the same touch — Android tablets report jumpy locationX/Y, and a palm adds extra touches.
   const start = (e: Touch) => {
     const n = e.nativeEvent;
+    touchId.current = n.identifier;
     box.current = { ...box.current, x: n.pageX - n.locationX, y: n.pageY - n.locationY };
   };
   const point = (e: Touch) => {
+    const n = e.nativeEvent.touches?.find((t) => t.identifier === touchId.current) ?? e.nativeEvent;
     const { x, y, scale: s } = box.current;
-    return [Math.round((e.nativeEvent.pageX - x) / s), Math.round((e.nativeEvent.pageY - y) / s)];
+    return [Math.round((n.pageX - x) / s), Math.round((n.pageY - y) / s)];
   };
   const save = (strokes: Stroke[]) => setInk(sectionId, { ...state.current.note, strokes });
 
   const responder = useMemo(
     () =>
       PanResponder.create({
-        onStartShouldSetPanResponder: () => true,
-        onStartShouldSetPanResponderCapture: () => true,
-        onMoveShouldSetPanResponder: () => true,
-        onMoveShouldSetPanResponderCapture: () => true,
+        onStartShouldSetPanResponder: accepts,
+        onStartShouldSetPanResponderCapture: accepts,
+        onMoveShouldSetPanResponder: accepts,
+        onMoveShouldSetPanResponderCapture: accepts,
         onPanResponderTerminationRequest: () => false,
         onShouldBlockNativeResponder: () => true,
         onPanResponderGrant: (e) => {
@@ -62,39 +80,40 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
           history.current = [...history.current.slice(-49), state.current.note.strokes];
           work.current = state.current.note.strokes;
           const p = point(e);
-          if (state.current.erasing) {
+          if (state.current.mode === "erase") {
             work.current = eraseAt(work.current, p[0], p[1], ERASER);
             setLive({ d: ring(p[0], p[1], ERASER), color: "#9AA0A6", width: 2 });
             return;
           }
           pts.current = [p];
-          setLive({ d: toPath(pts.current), color: state.current.color, width: PEN });
+          setLive({ d: toPath(pts.current), ...state.current.brush });
         },
         onPanResponderMove: (e) => {
           const p = point(e);
-          if (state.current.erasing) {
+          if (state.current.mode === "erase") {
             work.current = eraseAt(work.current, p[0], p[1], ERASER);
             setLive({ d: ring(p[0], p[1], ERASER), color: "#9AA0A6", width: 2 });
             return;
           }
           pts.current.push(p);
-          setLive({ d: toPath(pts.current), color: state.current.color, width: PEN });
+          setLive({ d: toPath(pts.current), ...state.current.brush });
         },
         onPanResponderRelease: () => finish(),
         onPanResponderTerminate: () => finish(),
       }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- handlers read the latest values through refs
     [],
   );
 
   function finish() {
     onDrawing(false);
     setLive(null);
-    if (state.current.erasing) {
+    if (state.current.mode === "erase") {
       if (work.current !== state.current.note.strokes) save(work.current);
       else history.current.pop();
       return;
     }
-    if (pts.current.length) save([...state.current.note.strokes, { d: toPath(pts.current), color: state.current.color, width: PEN }]);
+    if (pts.current.length) save([...state.current.note.strokes, { d: toPath(pts.current), ...state.current.brush }]);
     pts.current = [];
   }
 
@@ -108,9 +127,14 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
   };
   const moreSpace = () => setInk(sectionId, { ...note, h: note.h + 400 });
 
-  const shown = erasing && live ? work.current : note.strokes;
+  const shown = mode === "erase" && live ? work.current : note.strokes;
+  const layered = [...shown.filter(isHighlight), ...shown.filter((s) => !isHighlight(s))];
   const scale = width / INK_W;
   const rules = Array.from({ length: Math.floor(note.h / LINE_GAP) }, (_, i) => (i + 1) * LINE_GAP);
+  const pen = (c: string) => {
+    setColor(c);
+    setMode("pen");
+  };
 
   return (
     <View style={styles.wrap} testID={`ink-pad-${sectionId}`}>
@@ -118,11 +142,49 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
         <Ionicons name="pencil" size={16} color={colors.muted} />
         <Text style={styles.label} numberOfLines={1}>Handwritten</Text>
         <View style={{ flex: 1 }} />
+        <Pressable
+          testID={`ink-stylus-only-${sectionId}`}
+          onPress={() => setInkPrefs({ stylusOnly: !inkPrefs.stylusOnly })}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: inkPrefs.stylusOnly }}
+          accessibilityLabel="Stylus only, ignore fingers and palm"
+          style={[styles.chip, inkPrefs.stylusOnly && { backgroundColor: colors.brandPrimary, borderColor: colors.brandPrimary }]}
+        >
+          <Ionicons name={inkPrefs.stylusOnly ? "hand-left" : "hand-left-outline"} size={15} color={inkPrefs.stylusOnly ? colors.onBrandPrimary : colors.onSurface} />
+          <Text style={[styles.chipText, { color: inkPrefs.stylusOnly ? colors.onBrandPrimary : colors.onSurface }]}>
+            {inkPrefs.stylusOnly ? "Stylus only: On" : "Stylus only: Off"}
+          </Text>
+        </Pressable>
+      </View>
+      <View style={styles.tools}>
         {INKS.slice(0, 3).map((c) => (
-          <Pressable key={c} testID={`ink-color-${sectionId}-${c.slice(1)}`} hitSlop={8} onPress={() => { setColor(c); setErasing(false); }} style={[styles.swatch, { backgroundColor: c }, color === c && !erasing && styles.swatchOn]} accessibilityLabel={`Ink colour ${c}`} />
+          <Pressable key={c} testID={`ink-color-${sectionId}-${c.slice(1)}`} hitSlop={8} onPress={() => pen(c)} style={[styles.swatch, { backgroundColor: c }, color === c && mode === "pen" && styles.swatchOn]} accessibilityLabel={`Ink colour ${c}`} />
         ))}
-        <PressableScale testID={`ink-eraser-${sectionId}`} onPress={() => setErasing((v) => !v)} style={[styles.tool, erasing && { backgroundColor: colors.brandPrimary }]}>
-          <Ionicons name="bandage-outline" size={18} color={erasing ? colors.onBrandPrimary : colors.onSurface} />
+        <View style={styles.divider} />
+        {PEN_SIZES.map((s) => {
+          const on = mode === "pen" && inkPrefs.size === s.w;
+          return (
+            <Pressable
+              key={s.w}
+              testID={`ink-size-${sectionId}-${s.label.toLowerCase()}`}
+              onPress={() => {
+                setInkPrefs({ size: s.w });
+                setMode("pen");
+              }}
+              accessibilityLabel={`${s.label} pen`}
+              accessibilityState={{ selected: on }}
+              style={[styles.tool, on && { backgroundColor: colors.brandPrimary }]}
+            >
+              <View style={{ width: 18, height: s.w * 2, borderRadius: s.w, backgroundColor: on ? colors.onBrandPrimary : colors.onSurface }} />
+            </Pressable>
+          );
+        })}
+        <PressableScale testID={`ink-highlighter-${sectionId}`} onPress={() => setMode((m) => (m === "highlight" ? "pen" : "highlight"))} style={[styles.tool, mode === "highlight" && { backgroundColor: colors.brandPrimary }]}>
+          <View style={[styles.marker, { backgroundColor: HIGHLIGHT }]} />
+          <Ionicons name="brush-outline" size={18} color={mode === "highlight" ? colors.onBrandPrimary : colors.onSurface} />
+        </PressableScale>
+        <PressableScale testID={`ink-eraser-${sectionId}`} onPress={() => setMode((m) => (m === "erase" ? "pen" : "erase"))} style={[styles.tool, mode === "erase" && { backgroundColor: colors.brandPrimary }]}>
+          <Ionicons name="bandage-outline" size={18} color={mode === "erase" ? colors.onBrandPrimary : colors.onSurface} />
         </PressableScale>
         <PressableScale testID={`ink-undo-${sectionId}`} disabled={!history.current.length} onPress={undo} style={[styles.tool, !history.current.length && { opacity: 0.4 }]}>
           <Ionicons name="arrow-undo" size={18} color={colors.onSurface} />
@@ -137,6 +199,9 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
           setWidth(e.nativeEvent.layout.width);
           box.current = { ...box.current, scale: e.nativeEvent.layout.width / INK_W };
         }}
+        onPointerDown={(e) => {
+          lastPointer.current = e.nativeEvent.pointerType;
+        }}
         style={[styles.paper, { height: width ? note.h * scale : 400 }]}
         testID={`ink-canvas-${sectionId}`}
         {...responder.panHandlers}
@@ -146,7 +211,7 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
             {rules.map((y) => (
               <Line key={y} x1={0} y1={y} x2={INK_W} y2={y} stroke={RULE} strokeWidth={1.5} />
             ))}
-            {shown.map((s, i) => (
+            {layered.map((s, i) => (
               <Path key={i} d={s.d} stroke={s.color} strokeWidth={s.width} strokeLinecap="round" strokeLinejoin="round" fill="none" />
             ))}
             {live ? <Path d={live.d} stroke={live.color} strokeWidth={live.width} strokeLinecap="round" strokeLinejoin="round" fill="none" /> : null}
@@ -165,9 +230,13 @@ const useStyles = makeStyles((c) => ({
   wrap: { gap: spacing.sm },
   tools: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.sm },
   label: { flexShrink: 1, fontFamily: fonts.text, fontSize: 13, fontWeight: "700", color: c.muted },
+  chip: { flexDirection: "row", alignItems: "center", gap: spacing.xs, minHeight: 36, paddingHorizontal: spacing.md, borderRadius: radius.pill, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceTertiary },
+  chipText: { fontFamily: fonts.text, fontSize: 13, fontWeight: "600" },
   swatch: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: "transparent" },
   swatchOn: { borderColor: c.onSurface, transform: [{ scale: 1.15 }] },
+  divider: { width: 1, height: 28, backgroundColor: c.border },
   tool: { width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: c.surfaceTertiary },
+  marker: { position: "absolute", left: 10, right: 10, bottom: 11, height: 7, borderRadius: 3 },
   paper: { width: "100%", backgroundColor: PAPER, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, overflow: "hidden", userSelect: "none", touchAction: "none" },
   more: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: spacing.xs, minHeight: 44, borderRadius: radius.pill, borderWidth: 1.5, borderStyle: "dashed", borderColor: c.brandPrimary },
   moreText: { fontFamily: fonts.text, fontSize: 14, fontWeight: "600" },

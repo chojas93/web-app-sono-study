@@ -12,6 +12,9 @@ export const INK_DEFAULT_H = 800;
 
 export type MyNote = { text: string; updatedAt: string };
 export type InkNote = { strokes: Stroke[]; h: number };
+export type InkPrefs = { stylusOnly: boolean; size: number };
+const PREFS_KEY = "sono_study_handwriting_prefs_v1";
+const DEFAULT_PREFS: InkPrefs = { stylusOnly: false, size: 3.5 };
 
 type Ctx = {
   notes: Record<string, MyNote>; // by section id
@@ -20,6 +23,8 @@ type Ctx = {
   setInk: (sectionId: string, note: InkNote | null) => void;
   setNote: (sectionId: string, text: string) => void;
   cleanNote: (sectionId: string) => void;
+  inkPrefs: InkPrefs;
+  setInkPrefs: (patch: Partial<InkPrefs>) => void;
 };
 
 const NotesContext = createContext<Ctx | null>(null);
@@ -96,7 +101,29 @@ export function MyNotesProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const value = useMemo(() => ({ notes, loaded, setNote, cleanNote, ink, setInk }), [notes, loaded, setNote, cleanNote, ink, setInk]);
+  // Pad settings shared by every handwriting pad (stylus-only palm rejection, pen size).
+  const [inkPrefs, setPrefsState] = useState<InkPrefs>(DEFAULT_PREFS);
+  useEffect(() => {
+    storage.getItem(PREFS_KEY, null as string | null).then((raw) => {
+      try {
+        if (raw) setPrefsState({ ...DEFAULT_PREFS, ...JSON.parse(raw) });
+      } catch {
+        // corrupted data: keep defaults
+      }
+    });
+  }, []);
+  const setInkPrefs = useCallback((patch: Partial<InkPrefs>) => {
+    setPrefsState((p) => {
+      const next = { ...p, ...patch };
+      storage.setItem(PREFS_KEY, JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
+  const value = useMemo(
+    () => ({ notes, loaded, setNote, cleanNote, ink, setInk, inkPrefs, setInkPrefs }),
+    [notes, loaded, setNote, cleanNote, ink, setInk, inkPrefs, setInkPrefs],
+  );
   return <NotesContext.Provider value={value}>{children}</NotesContext.Provider>;
 }
 
