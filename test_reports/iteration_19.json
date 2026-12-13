@@ -1,0 +1,32 @@
+{
+  "summary": "Frontend-only Playwright test on tablet (820x1180) and phone (390x844) of the pad on/off toggles, the 4 highlighter colours, pen sizes, stylus-only mode and the My Notes pages. ALL REQUESTED FLOWS PASS and there were no page errors. Toggle chips pad-toggle-padOn, pad-toggle-stylusOnly and pad-toggle-highlighter sit under the notes bar (44px tall) with On/Off labels. Pad Off removes all 17 ink-canvas elements, and the material column widens from 369px to 754px. With the pad off, the stylus and highlighter chips are aria-disabled and tapping them does nothing. Highlighter Off hides all 4 swatches; On shows them again. Yellow, pink, green and blue each draw an rgba stroke of width 22, rendered beneath the ink in the DOM. Thin, medium and thick give stroke widths 2, 3.5 and 6. Thick and Highlighter Off stay set after reload (sono_study_handwriting_prefs_v1). Stylus only: the ink-stylus-badge appears on all 17 pads. A finger stroke (CDP touch, pointerType touch) does NOT draw, while a mouse stroke still draws. With Stylus only off, finger strokes draw again. Phone: no pad-toggles and no ink-pad. The home-open-my-notes-button and the Saved tab's open-my-notes-button both go to /my-notes, which shows my-notes-empty when there are no notes. After adding typed notes (liver-s3, spleen-s1) and handwriting (liver-s3, liver-s5), /my-notes groups them as my-notes-topic-liver (s3 with text and thumbnail, s5 with thumbnail only) and my-notes-topic-spleen (s1, text only). Tapping an item opens /my-notes/liver-s3 with my-note-text and my-note-ink (1 path). my-note-open-section opens /topic/liver?section=liver-s3, and the card is scrolled to y=189 on phone and y=241 on tablet, just under the toolbar (deep links to s12 and s16 checked too). Regressions pass: the eraser splits a stroke (2 to 3 paths), undo restores it, More space grows the pad from 492 to 738px and keeps it after reload, clear empties the pad, and undo after clear restores it. One minor state bug was found (below).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "InkPad mode vs Highlighter toggle", "issue": "Turning Highlighter Off while a highlighter colour is active leaves mode='highlight'. The pad draws black pen strokes (3.5), but no pen colour or size button shows as selected (all size buttons have the unselected background). Turning Highlighter back On silently resumes the previous pink highlighter with no swatch tap. Fix: when inkPrefs.highlighter becomes false, reset mode to 'pen' (for example a useEffect in InkPad), or treat mode==='highlight' && !highlighter as pen in the selection checks. Reference: /app/frontend/src/components/ink-pad.tsx:51,157,161", "testID": "pad-toggle-highlighter", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "topic/[id] tablet InkPad", "issues": ["The highlighter markers ink-highlighter-{sid}-{colour} are 30x30 with no hitSlop, which is under the 44pt touch target. The ink colour swatches use hitSlop 8; add hitSlop={7} to the markers too. Reference: src/components/ink-pad.tsx:186"]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [".screenshots/i19_padoff.png", ".screenshots/i19_hl.png", ".screenshots/i19_stylus.png", ".screenshots/i19_empty.png", ".screenshots/i19_list.png", ".screenshots/i19_reader.png", ".screenshots/i19_jump.png", ".screenshots/i19_jump_tab.png"],
+  "action_items": [
+    "Reset the InkPad mode to 'pen' when the Highlighter toggle is switched Off (ink-pad.tsx).",
+    "Add hitSlop to the highlighter marker Pressables so they reach 44pt.",
+    "Verify on a real tablet (native) that onPointerDown's pointerType fires before the PanResponder start callbacks. Stylus only depends on that order (ink-pad.tsx:58,219). If the touch responder runs first on Android or iOS, a finger could still draw. A fallback would be to check nativeEvent.touches/force, or to set lastPointer in onTouchStart."
+  ],
+  "critical_code_review_comments": [
+    "ink-pad.tsx:58: lastPointer is a single ref shared by all touches. With a palm resting first and the pen coming down afterwards, it works because the pen's pointerdown overwrites it. Works on web; check native multi-touch behaviour.",
+    "topic/[id].tsx:177: the jump-to-section uses the first onLayout y plus a 350ms delay, and only once. If slide images above load later and change heights, the target can drift. It worked in tests (s3, s12, s16).",
+    "Accessibility: accessibilityState.selected on the size and marker Pressables is not exposed as aria-selected on web (it may be fine on native)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only, no backend)", "frontend": "97% (all requested flows pass; 1 low-priority mode-state bug, 1 touch-target note)"},
+  "seed_data_creation": "None persisted. Each browser run used a fresh context with empty localStorage. TEST_ typed notes existed only in those contexts.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Each browser_automation call starts with empty localStorage. Finger touches: use page.context.new_cdp_session(page) and Input.dispatchTouchEvent (pointerType 'touch' is seen by onPointerDown). Ink paths are under [data-testid=ink-canvas-{sid}] path, with highlighter strokes first in the DOM. Use computed backgroundColor to check the selected size (rgb(224,122,95) = selected). The tablet breakpoint is now 600px wide.",
+  "rca_of_issue": "Highlighter state bug: brush = mode==='highlight' && inkPrefs.highlighter ? highlighter : pen. The selection UI checks mode==='pen', and the toggle never resets mode."
+}

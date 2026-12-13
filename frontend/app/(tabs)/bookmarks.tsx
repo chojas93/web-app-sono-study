@@ -39,6 +39,11 @@ export default function Bookmarks() {
           <Text style={styles.sketchEntryText}>My sketches{nSketches ? ` (${nSketches})` : ""}</Text>
           <Ionicons name="chevron-forward" size={18} color={colors.muted} />
         </PressableScale>
+        <PressableScale testID="open-my-notes-button" onPress={() => router.push("/my-notes")} style={styles.sketchEntry}>
+          <Ionicons name="document-text" size={20} color={colors.brandPrimary} />
+          <Text style={styles.sketchEntryText}>My notes</Text>
+          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+        </PressableScale>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipRow} contentContainerStyle={styles.chipContent}>
           {FILTERS.map((f) => {
             const active = f.key === filter;

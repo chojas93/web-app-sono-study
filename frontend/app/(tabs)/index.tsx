@@ -101,6 +101,14 @@ export default function Home() {
           </View>
           <Ionicons name="chevron-forward" size={22} color={colors.muted} />
         </PressableScale>
+        <PressableScale testID="home-open-my-notes-button" onPress={() => router.push("/my-notes")} style={styles.weak}>
+          <Ionicons name="document-text" size={24} color={colors.brandPrimary} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.weakTitle}>My notes</Text>
+            <Text style={styles.weakSub}>Your typed and handwritten notes, grouped by chapter</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={22} color={colors.muted} />
+        </PressableScale>
         <View style={styles.labelRow}>
           <Text style={styles.sectionLabel}>Topics</Text>
           <PressableScale testID="toggle-compact-topics-button" onPress={() => setCompact((v) => !v)} style={styles.compactBtn}>

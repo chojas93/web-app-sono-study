@@ -18,10 +18,15 @@ const PEN_SIZES = [
   { w: 3.5, label: "Medium" },
   { w: 6, label: "Thick" },
 ];
-// Translucent marker: drawn under the ink so writing stays readable.
-const HIGHLIGHT = "rgba(255, 214, 0, 0.4)";
+// Translucent markers: drawn under the ink so writing stays readable.
+export const HIGHLIGHTS = [
+  { c: "rgba(255, 214, 0, 0.4)", label: "Yellow" },
+  { c: "rgba(255, 105, 180, 0.35)", label: "Pink" },
+  { c: "rgba(60, 200, 110, 0.35)", label: "Green" },
+  { c: "rgba(70, 150, 255, 0.35)", label: "Blue" },
+];
 const HIGHLIGHT_W = 22;
-const isHighlight = (s: Stroke) => s.color === HIGHLIGHT;
+const isHighlight = (s: Stroke) => s.color.startsWith("rgba(");
 
 type Mode = "pen" | "highlight" | "erase";
 type Touch = GestureResponderEvent;
@@ -34,6 +39,9 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
   const note: InkNote = ink[sectionId] ?? { strokes: [], h: INK_DEFAULT_H };
   const [color, setColor] = useState(INKS[0]);
   const [mode, setMode] = useState<Mode>("pen");
+  const [hl, setHl] = useState(HIGHLIGHTS[0].c);
+  // Highlighter switched off on the notes toolbar while it was the active tool: go back to the pen.
+  if (mode === "highlight" && !inkPrefs.highlighter) setMode("pen");
   const [live, setLive] = useState<Stroke | null>(null);
   const [width, setWidth] = useState(0);
 
@@ -42,7 +50,7 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
   const pts = useRef<number[][]>([]);
   const touchId = useRef<number | undefined>(undefined);
   const lastPointer = useRef<string | undefined>(undefined); // "pen" | "touch" | "mouse" from the pointer event
-  const brush = mode === "highlight" ? { color: HIGHLIGHT, width: HIGHLIGHT_W } : { color, width: inkPrefs.size };
+  const brush = mode === "highlight" && inkPrefs.highlighter ? { color: hl, width: HIGHLIGHT_W } : { color, width: inkPrefs.size };
   const state = useRef({ note, brush, mode, stylusOnly: inkPrefs.stylusOnly });
   state.current = { note, brush, mode, stylusOnly: inkPrefs.stylusOnly };
   const history = useRef<Stroke[][]>([]);
@@ -128,9 +136,7 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
   const moreSpace = () => setInk(sectionId, { ...note, h: note.h + 400 });
 
   const shown = mode === "erase" && live ? work.current : note.strokes;
-  const layered = [...shown.filter(isHighlight), ...shown.filter((s) => !isHighlight(s))];
   const scale = width / INK_W;
-  const rules = Array.from({ length: Math.floor(note.h / LINE_GAP) }, (_, i) => (i + 1) * LINE_GAP);
   const pen = (c: string) => {
     setColor(c);
     setMode("pen");
@@ -141,20 +147,12 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
       <View style={styles.tools}>
         <Ionicons name="pencil" size={16} color={colors.muted} />
         <Text style={styles.label} numberOfLines={1}>Handwritten</Text>
-        <View style={{ flex: 1 }} />
-        <Pressable
-          testID={`ink-stylus-only-${sectionId}`}
-          onPress={() => setInkPrefs({ stylusOnly: !inkPrefs.stylusOnly })}
-          accessibilityRole="switch"
-          accessibilityState={{ checked: inkPrefs.stylusOnly }}
-          accessibilityLabel="Stylus only, ignore fingers and palm"
-          style={[styles.chip, inkPrefs.stylusOnly && { backgroundColor: colors.brandPrimary, borderColor: colors.brandPrimary }]}
-        >
-          <Ionicons name={inkPrefs.stylusOnly ? "hand-left" : "hand-left-outline"} size={15} color={inkPrefs.stylusOnly ? colors.onBrandPrimary : colors.onSurface} />
-          <Text style={[styles.chipText, { color: inkPrefs.stylusOnly ? colors.onBrandPrimary : colors.onSurface }]}>
-            {inkPrefs.stylusOnly ? "Stylus only: On" : "Stylus only: Off"}
-          </Text>
-        </Pressable>
+        {inkPrefs.stylusOnly ? (
+          <View style={styles.badge} testID={`ink-stylus-badge-${sectionId}`}>
+            <Ionicons name="hand-left" size={12} color={colors.onBrandPrimary} />
+            <Text style={[styles.badgeText, { color: colors.onBrandPrimary }]}>Stylus only</Text>
+          </View>
+        ) : null}
       </View>
       <View style={styles.tools}>
         {INKS.slice(0, 3).map((c) => (
@@ -179,10 +177,32 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
             </Pressable>
           );
         })}
-        <PressableScale testID={`ink-highlighter-${sectionId}`} onPress={() => setMode((m) => (m === "highlight" ? "pen" : "highlight"))} style={[styles.tool, mode === "highlight" && { backgroundColor: colors.brandPrimary }]}>
-          <View style={[styles.marker, { backgroundColor: HIGHLIGHT }]} />
-          <Ionicons name="brush-outline" size={18} color={mode === "highlight" ? colors.onBrandPrimary : colors.onSurface} />
-        </PressableScale>
+      </View>
+      <View style={styles.tools}>
+        {inkPrefs.highlighter ? (
+          <>
+            <Ionicons name="brush-outline" size={18} color={colors.muted} />
+            {HIGHLIGHTS.map((h) => {
+              const on = mode === "highlight" && hl === h.c;
+              return (
+                <Pressable
+                  key={h.label}
+                  hitSlop={7}
+                  testID={`ink-highlighter-${sectionId}-${h.label.toLowerCase()}`}
+                  onPress={() => {
+                    if (on) return setMode("pen");
+                    setHl(h.c);
+                    setMode("highlight");
+                  }}
+                  accessibilityLabel={`${h.label} highlighter`}
+                  accessibilityState={{ selected: on }}
+                  style={[styles.marker, { backgroundColor: h.c }, on && styles.swatchOn]}
+                />
+              );
+            })}
+            <View style={styles.divider} />
+          </>
+        ) : null}
         <PressableScale testID={`ink-eraser-${sectionId}`} onPress={() => setMode((m) => (m === "erase" ? "pen" : "erase"))} style={[styles.tool, mode === "erase" && { backgroundColor: colors.brandPrimary }]}>
           <Ionicons name="bandage-outline" size={18} color={mode === "erase" ? colors.onBrandPrimary : colors.onSurface} />
         </PressableScale>
@@ -206,17 +226,7 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
         testID={`ink-canvas-${sectionId}`}
         {...responder.panHandlers}
       >
-        {width ? (
-          <Svg width="100%" height="100%" viewBox={`0 0 ${INK_W} ${note.h}`} pointerEvents="none">
-            {rules.map((y) => (
-              <Line key={y} x1={0} y1={y} x2={INK_W} y2={y} stroke={RULE} strokeWidth={1.5} />
-            ))}
-            {layered.map((s, i) => (
-              <Path key={i} d={s.d} stroke={s.color} strokeWidth={s.width} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-            ))}
-            {live ? <Path d={live.d} stroke={live.color} strokeWidth={live.width} strokeLinecap="round" strokeLinejoin="round" fill="none" /> : null}
-          </Svg>
-        ) : null}
+        {width ? <InkView strokes={shown} h={note.h} live={live} /> : null}
       </View>
       <PressableScale testID={`ink-more-space-${sectionId}`} onPress={moreSpace} style={styles.more}>
         <Ionicons name="add" size={18} color={colors.brandPrimary} />
@@ -226,17 +236,35 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
   );
 }
 
+// Read-only drawing of a handwritten page (also used by the pad while writing). Fills its parent's width.
+export function InkView({ strokes, h, live }: { strokes: Stroke[]; h: number; live?: Stroke | null }) {
+  const rules = Array.from({ length: Math.floor(h / LINE_GAP) }, (_, i) => (i + 1) * LINE_GAP);
+  const layered = [...strokes.filter(isHighlight), ...strokes.filter((s) => !isHighlight(s))];
+  return (
+    <Svg width="100%" height="100%" viewBox={`0 0 ${INK_W} ${h}`} pointerEvents="none">
+      {rules.map((y) => (
+        <Line key={y} x1={0} y1={y} x2={INK_W} y2={y} stroke={RULE} strokeWidth={1.5} />
+      ))}
+      {layered.map((s, i) => (
+        <Path key={i} d={s.d} stroke={s.color} strokeWidth={s.width} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      ))}
+      {live ? <Path d={live.d} stroke={live.color} strokeWidth={live.width} strokeLinecap="round" strokeLinejoin="round" fill="none" /> : null}
+    </Svg>
+  );
+}
+export const INK_PAPER = PAPER;
+
 const useStyles = makeStyles((c) => ({
   wrap: { gap: spacing.sm },
   tools: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.sm },
   label: { flexShrink: 1, fontFamily: fonts.text, fontSize: 13, fontWeight: "700", color: c.muted },
-  chip: { flexDirection: "row", alignItems: "center", gap: spacing.xs, minHeight: 36, paddingHorizontal: spacing.md, borderRadius: radius.pill, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceTertiary },
-  chipText: { fontFamily: fonts.text, fontSize: 13, fontWeight: "600" },
+  badge: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.pill, backgroundColor: c.brandPrimary },
+  badgeText: { fontFamily: fonts.text, fontSize: 11, fontWeight: "700" },
   swatch: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: "transparent" },
   swatchOn: { borderColor: c.onSurface, transform: [{ scale: 1.15 }] },
   divider: { width: 1, height: 28, backgroundColor: c.border },
   tool: { width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: c.surfaceTertiary },
-  marker: { position: "absolute", left: 10, right: 10, bottom: 11, height: 7, borderRadius: 3 },
+  marker: { width: 30, height: 30, borderRadius: radius.sm, borderWidth: 2, borderColor: "transparent" },
   paper: { width: "100%", backgroundColor: PAPER, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, overflow: "hidden", userSelect: "none", touchAction: "none" },
   more: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: spacing.xs, minHeight: 44, borderRadius: radius.pill, borderWidth: 1.5, borderStyle: "dashed", borderColor: c.brandPrimary },
   moreText: { fontFamily: fonts.text, fontSize: 14, fontWeight: "600" },

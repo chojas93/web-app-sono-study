@@ -12,9 +12,9 @@ export const INK_DEFAULT_H = 800;
 
 export type MyNote = { text: string; updatedAt: string };
 export type InkNote = { strokes: Stroke[]; h: number };
-export type InkPrefs = { stylusOnly: boolean; size: number };
+export type InkPrefs = { stylusOnly: boolean; size: number; padOn: boolean; highlighter: boolean };
 const PREFS_KEY = "sono_study_handwriting_prefs_v1";
-const DEFAULT_PREFS: InkPrefs = { stylusOnly: false, size: 3.5 };
+const DEFAULT_PREFS: InkPrefs = { stylusOnly: false, size: 3.5, padOn: true, highlighter: true };
 
 type Ctx = {
   notes: Record<string, MyNote>; // by section id

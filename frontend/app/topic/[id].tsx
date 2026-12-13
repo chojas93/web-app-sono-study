@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Text, useWindowDimensions, View } from "react-native";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { KeyboardAwareScrollView, type KeyboardAwareScrollViewRef } from "react-native-keyboard-controller";
 import Animated, { FadeIn } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -13,6 +13,8 @@ import { hasNarration, useReadAloud } from "@/src/hooks/read-aloud";
 import { SectionSketches } from "@/src/components/section-sketches";
 import { SectionNotes } from "@/src/components/section-notes";
 import { InkPad } from "@/src/components/ink-pad";
+import { PadToggles } from "@/src/components/pad-toggles";
+import { useMyNotes } from "@/src/store/my-notes";
 import { imageQuizCount, labelQuizCount, missedCount } from "@/src/data/quiz";
 import { topicProgress, useProgress } from "@/src/store/progress";
 import { fonts, makeStyles, radius, spacing, useTheme } from "@/src/theme";
@@ -21,7 +23,7 @@ const NO_SECTIONS: Section[] = [];
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 export default function TopicScreen() {
-  const { id, tab: initialTab } = useLocalSearchParams<{ id: string; tab?: string }>();
+  const { id, tab: initialTab, section: jumpTo } = useLocalSearchParams<{ id: string; tab?: string; section?: string }>();
   const topic = getTopic(id);
   const insets = useSafeAreaInsets();
   const styles = useStyles();
@@ -34,6 +36,11 @@ export default function TopicScreen() {
   const { width: screenW } = useWindowDimensions();
   const tablet = screenW >= 600; // Android's tablet breakpoint (7–8" tablets ~600dp); iPad mini is 744pt
   const [drawing, setDrawing] = useState(false);
+  const { inkPrefs } = useMyNotes();
+  const showPad = tablet && inkPrefs.padOn;
+  // Opened from "My notes": scroll to that section once it has been laid out.
+  const scrollRef = useRef<KeyboardAwareScrollViewRef>(null);
+  const jumped = useRef(false);
 
   if (!topic) {
     return (
@@ -79,6 +86,7 @@ export default function TopicScreen() {
           </PressableScale>
         </View>
       ) : null}
+      {tab === "notes" && tablet ? <PadToggles /> : null}
       {tab === "notes" && reader.resumeSpot && !reader.active ? (
         <PressableScale testID="resume-listening-button" onPress={reader.resume} style={[styles.resumeBtn, { borderColor: accent }]}>
           <Ionicons name="play-circle" size={22} color={accent} />
@@ -95,7 +103,7 @@ export default function TopicScreen() {
           {reader.error}
         </Text>
       ) : null}
-      <KeyboardAwareScrollView scrollEnabled={!drawing} bottomOffset={24} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.xl }]}>
+      <KeyboardAwareScrollView ref={scrollRef} scrollEnabled={!drawing} bottomOffset={24} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.xl }]}>
         <View style={styles.progressCard}>
           <View style={styles.rowBetween}>
             <Text style={styles.progressLabel}>Topic progress</Text>
@@ -165,7 +173,14 @@ export default function TopicScreen() {
               const isCollapsed = !!collapsed[s.id];
               const speaking = reader.active === s.id;
               return (
-                <Animated.View entering={FadeIn.delay(Math.min(i, 10) * 30)} key={s.id} style={[styles.section, read && { borderColor: colors.success }, speaking && { borderColor: accent }]} testID={`section-card-${s.id}`}>
+                <Animated.View entering={FadeIn.delay(Math.min(i, 10) * 30)} key={s.id}
+                  onLayout={s.id === jumpTo ? (e) => {
+                    if (jumped.current) return;
+                    jumped.current = true;
+                    const y = e.nativeEvent.layout.y;
+                    setTimeout(() => scrollRef.current?.scrollTo({ y: Math.max(0, y - spacing.sm), animated: true }), 350);
+                  } : undefined}
+                  style={[styles.section, read && { borderColor: colors.success }, speaking && { borderColor: accent }]} testID={`section-card-${s.id}`}>
                   <View style={styles.rowBetween}>
                     <PressableScale testID={`section-collapse-${s.id}`} onPress={() => setCollapsed((c) => ({ ...c, [s.id]: !c[s.id] }))} style={styles.sectionHead}>
                       <Ionicons name={isCollapsed ? "chevron-forward" : "chevron-down"} size={18} color={colors.muted} />
@@ -190,7 +205,7 @@ export default function TopicScreen() {
                     />
                   </View>
                   {isCollapsed ? null : (
-                  <View style={tablet ? styles.split : styles.stack}>
+                  <View style={showPad ? styles.split : styles.stack}>
                   <View style={styles.material}>
                   {s.points.map((pt, j) => (
                     <View key={j} style={styles.point}>
@@ -210,7 +225,7 @@ export default function TopicScreen() {
                     <Text style={[styles.readText, { color: read ? colors.onSuccess : colors.onSurfaceTertiary }]}>{read ? "Read" : "Mark as read"}</Text>
                   </PressableScale>
                   </View>
-                  {tablet ? (
+                  {showPad ? (
                     <View style={styles.padCol}>
                       <InkPad sectionId={s.id} onDrawing={setDrawing} />
                     </View>
