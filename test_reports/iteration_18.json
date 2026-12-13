@@ -1,0 +1,33 @@
+{
+  "summary": "Frontend-only Playwright test of the tablet handwriting pad (1024x1366, plus widths 768/810/834/1366) and phone regressions (390x844). CORE FEATURE PASSES. On /topic/liver, all 17 sections show ink-pad-{id} to the right of the material column in the same row. The canvas is white (rgb 255,255,255) lined paper with 14 rules at 800 units. Strokes land exactly under the pointer with no stray corner line. Stroke 1 started at canvas+(100,80)px and its first point was M127 102, as expected (scale 471/600). The last point also matched. Strokes drawn after scrolling (liver-s3, and liver-s1 scrolled up by 200px) were also exact. Dragging outside the pad and back gives correct relative coordinates (the outside part is clipped). Mouse wheel during a stroke does not scroll the page (scroller overflow becomes hidden while drawing). Colours: red, blue and black strokes come out in the matching colours. The eraser split the red line into two pieces (64-258 and 315-510) and left the other strokes alone. Erasing empty space changes nothing. Undo reverses an erase, a stroke and a clear. Clear works. 'More space' grows the pad 628->942px (800->1200 units), stores h:1200, and keeps it after reload. Ink persists in sono_study_handwriting_v1 across reload. It is kept per section (liver-s2 empty) and per chapter (spleen has 0 paths). Tablet regressions pass: typed note, bookmark, mark as read, read-aloud (no error), single collapse/expand (ink kept), minimize/expand all. The 768 breakpoint works (767 = no pad). Phone: no ink-pad; typed note, pictures and slide viewer, sketches row, read-aloud and page scroll all work. Sketch editor /sketch/liver-s8: draw, partial erase (split into 2) and undo work. No page errors. One layout bug was found at narrow tablet widths (see below).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "InkPad toolbar", "issue": "At 768px wide (pad width 343) the toolbar overflows: label + 3 swatches + three 44px tools do not fit. The clear button's right edge is at 765px, past the card's right edge (752) and the pad (735), so it is cut off or sticks out of the card. 'Handwritten notes' also wraps to two lines. At 810px the clear button still overflows the pad (786 vs 777). It fits from about 834px up. Fix: add flexWrap:'wrap' to styles.tools, or drop/shorten the label or tool size when the pad is under ~380px. Reference: /app/frontend/src/components/ink-pad.tsx:157", "testID": "ink-clear-liver-s1", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "topic/[id] tablet breakpoint", "issues": ["tablet = screenW >= 768, so iPad mini portrait (744pt wide) gets no handwriting pad. Consider a ~700px threshold, or using Platform.isPad together with width (app/topic/[id].tsx:35)."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [".screenshots/tab_draw.png", ".screenshots/tools.png", ".screenshots/w768.png", ".screenshots/w768pad.png", ".screenshots/sketch.png"],
+  "action_items": [
+    "Fix the InkPad toolbar overflow at 768-830px widths (flexWrap or a compact layout) in src/components/ink-pad.tsx:157.",
+    "Optional: lower the tablet breakpoint so iPad mini portrait (744pt) gets the pad.",
+    "Optional (web only): the canvas has touch-action:auto, so real finger/pen touch in iPad Safari web may scroll or cancel the stroke. Add touchAction:'none' to styles.paper on web. Native is unaffected.",
+    "Optional: in my-notes.tsx setInk, strokes drawn before the ink storage load finishes are not saved and are overwritten when the load resolves (inkLoaded race). Also, storage.setItem is called inside the setState updater (a side effect)."
+  ],
+  "critical_code_review_comments": [
+    "ink-pad.tsx: every pen-up calls setInk, which updates the context and re-renders all 17 InkPads and the other useMyNotes consumers. onDrawing also toggles scrollEnabled state on the whole TopicScreen at each stroke start and end, re-rendering every section. This is acceptable now but may lag on long chapters; consider memoizing the section cards.",
+    "ink-pad.tsx: the undo/clear disabled state depends on history.current (a ref). It is correct today only because save() always triggers a re-render.",
+    "Native note: coordinates rely on nativeEvent.locationX/Y with Svg pointerEvents='none'. This worked on web; verify on a real Android tablet, where locationX can be relative to a child view."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (no backend by design)", "frontend": "96% (all functional checks pass; 1 toolbar layout bug at 768-830px)"},
+  "seed_data_creation": "None persisted. Each browser run used a fresh context. TEST_ typed notes were removed by clearing sono_study_my_notes_v1 in that test context only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Each browser_automation call starts with empty localStorage. Ink paths are <path> elements inside [data-testid=ink-canvas-{sid}]. Pad coordinates are px/(canvasWidth/600). The ink key sono_study_handwriting_v1 holds a JSON string {sid:{strokes:[{d,color,width}],h}}. Use page.mouse down/move/up for drawing. To check toolbar overflow, compare the ink-clear-{sid} bbox right edge with the ink-pad-{sid} right edge at 768 and 810 widths.",
+  "rca_of_issue": "Toolbar overflow: styles.tools is a single non-wrapping row. Its fixed content (16px icon + label + flex spacer + 3x28 swatches + 3x44 tools + 6 gaps x 8) is about 380px plus the label. That is wider than the pad column at 768px (343px = half the card minus padding)."
+}

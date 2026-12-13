@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { Text, useWindowDimensions, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import Animated, { FadeIn } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -12,6 +12,7 @@ import type { Section } from "@/src/data/types";
 import { hasNarration, useReadAloud } from "@/src/hooks/read-aloud";
 import { SectionSketches } from "@/src/components/section-sketches";
 import { SectionNotes } from "@/src/components/section-notes";
+import { InkPad } from "@/src/components/ink-pad";
 import { imageQuizCount, labelQuizCount, missedCount } from "@/src/data/quiz";
 import { topicProgress, useProgress } from "@/src/store/progress";
 import { fonts, makeStyles, radius, spacing, useTheme } from "@/src/theme";
@@ -29,6 +30,10 @@ export default function TopicScreen() {
   const [tab, setTab] = useState<"notes" | "mnemonics">(initialTab === "mnemonics" ? "mnemonics" : "notes");
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const reader = useReadAloud(topic?.id ?? "", topic?.sections ?? NO_SECTIONS);
+  // Tablets: handwriting pad beside each section's material (scrolling pauses while writing).
+  const { width: screenW } = useWindowDimensions();
+  const tablet = screenW >= 700; // includes iPad mini held upright (744pt)
+  const [drawing, setDrawing] = useState(false);
 
   if (!topic) {
     return (
@@ -90,7 +95,7 @@ export default function TopicScreen() {
           {reader.error}
         </Text>
       ) : null}
-      <KeyboardAwareScrollView bottomOffset={24} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.xl }]}>
+      <KeyboardAwareScrollView scrollEnabled={!drawing} bottomOffset={24} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.xl }]}>
         <View style={styles.progressCard}>
           <View style={styles.rowBetween}>
             <Text style={styles.progressLabel}>Topic progress</Text>
@@ -185,7 +190,8 @@ export default function TopicScreen() {
                     />
                   </View>
                   {isCollapsed ? null : (
-                  <>
+                  <View style={tablet ? styles.split : styles.stack}>
+                  <View style={styles.material}>
                   {s.points.map((pt, j) => (
                     <View key={j} style={styles.point}>
                       <View style={[styles.dot, { backgroundColor: accent }]} />
@@ -203,7 +209,13 @@ export default function TopicScreen() {
                     <Ionicons name={read ? "checkmark-circle" : "ellipse-outline"} size={20} color={read ? colors.onSuccess : colors.onSurfaceTertiary} />
                     <Text style={[styles.readText, { color: read ? colors.onSuccess : colors.onSurfaceTertiary }]}>{read ? "Read" : "Mark as read"}</Text>
                   </PressableScale>
-                  </>
+                  </View>
+                  {tablet ? (
+                    <View style={styles.padCol}>
+                      <InkPad sectionId={s.id} onDrawing={setDrawing} />
+                    </View>
+                  ) : null}
+                  </View>
                   )}
                 </Animated.View>
               );
@@ -251,6 +263,10 @@ const useStyles = makeStyles((c) => ({
   actionTitle: { fontFamily: fonts.display, fontSize: 18, fontWeight: "500", color: c.onTopic },
   actionSub: { fontFamily: fonts.text, fontSize: 13, color: c.onTopic },
   section: { backgroundColor: c.surfaceSecondary, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.sm, borderWidth: 1.5, borderColor: "transparent" },
+  stack: { gap: spacing.sm },
+  split: { flexDirection: "row", alignItems: "flex-start", gap: spacing.lg },
+  material: { flex: 1, gap: spacing.sm },
+  padCol: { flex: 1 },
   extraRow: { flexDirection: "row", gap: spacing.md },
   extraBtn: { flex: 1, padding: spacing.lg, borderRadius: radius.lg, borderWidth: 1.5, backgroundColor: c.surfaceSecondary, gap: spacing.xs },
   extraTitle: { fontFamily: fonts.display, fontSize: 16, fontWeight: "500", color: c.onSurface },

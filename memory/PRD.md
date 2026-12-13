@@ -86,3 +86,4 @@ Build the same study guide app as "slide-study-1" from 5 PDFs (Abdominal Sonogra
 - Hernia flashcards: 10 cards appended to GI deck (gi-c19..gi-c28).
 - Hernia quiz: 9 MCQs appended to GI chapter quiz (options shuffled at runtime).
 - My notes per section: src/store/my-notes.tsx (key sono_study_my_notes_v1, debounced autosave), src/components/section-notes.tsx under section points (section-add-note-{id}, section-note-input-{id}, section-note-done-{id}, section-my-note-{id}); topic screen uses KeyboardAwareScrollView.
+- Tablet handwriting: width>=768 -> section card splits (material | InkPad). src/components/ink-pad.tsx (lined white paper, INK_W=600 units, h grows via ink-more-space-{id}; ink-color/eraser/undo/clear-{id}); saved in my-notes provider (key sono_study_handwriting_v1). Topic scroll disabled while drawing. Ink helpers moved to src/utils/ink.ts.

@@ -1,16 +1,23 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AppState } from "react-native";
 
+import type { Stroke } from "@/src/store/sketches";
 import { storage } from "@/src/utils/storage";
 
 // The learner's own notes for each study-guide section, saved on this device only.
 const KEY = "sono_study_my_notes_v1";
+const INK_KEY = "sono_study_handwriting_v1";
+export const INK_W = 600; // handwriting coordinate width; height grows with "More space"
+export const INK_DEFAULT_H = 800;
 
 export type MyNote = { text: string; updatedAt: string };
+export type InkNote = { strokes: Stroke[]; h: number };
 
 type Ctx = {
   notes: Record<string, MyNote>; // by section id
   loaded: boolean;
+  ink: Record<string, InkNote>;
+  setInk: (sectionId: string, note: InkNote | null) => void;
   setNote: (sectionId: string, text: string) => void;
   cleanNote: (sectionId: string) => void;
 };
@@ -66,7 +73,30 @@ export function MyNotesProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const value = useMemo(() => ({ notes, loaded, setNote, cleanNote }), [notes, loaded, setNote, cleanNote]);
+  // Handwritten (stylus) notes per section, shown beside the material on tablets.
+  const [ink, setInkState] = useState<Record<string, InkNote>>({});
+  const inkLoaded = useRef(false);
+  useEffect(() => {
+    storage.getItem(INK_KEY, null as string | null).then((raw) => {
+      try {
+        if (raw) setInkState(JSON.parse(raw));
+      } catch {
+        // corrupted data: start fresh
+      }
+      inkLoaded.current = true;
+    });
+  }, []);
+  const setInk = useCallback((sectionId: string, note: InkNote | null) => {
+    setInkState((all) => {
+      const next = { ...all };
+      if (note && (note.strokes.length || note.h > INK_DEFAULT_H)) next[sectionId] = note;
+      else delete next[sectionId];
+      if (inkLoaded.current) storage.setItem(INK_KEY, JSON.stringify(next)); // strokes change only on pen-up, so save right away
+      return next;
+    });
+  }, []);
+
+  const value = useMemo(() => ({ notes, loaded, setNote, cleanNote, ink, setInk }), [notes, loaded, setNote, cleanNote, ink, setInk]);
   return <NotesContext.Provider value={value}>{children}</NotesContext.Provider>;
 }
 
