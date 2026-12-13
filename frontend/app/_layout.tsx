@@ -11,6 +11,7 @@ import { ErrorBoundary } from "@/src/components/error-boundary";
 import { queryClient } from "@/src/query-client";
 import { ProgressProvider } from "@/src/store/progress";
 import { SketchProvider } from "@/src/store/sketches";
+import { MyNotesProvider } from "@/src/store/my-notes";
 import { loadSavedScheme, useTheme } from "@/src/theme";
 
 // Disable logbox errors etc so that users can see the app
@@ -45,8 +46,10 @@ export default function RootLayout() {
           <KeyboardProvider>
             <ProgressProvider>
               <SketchProvider>
+                <MyNotesProvider>
               <StatusBar style={scheme === "dark" ? "light" : "dark"} />
               <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.surface } }} />
+                </MyNotesProvider>
               </SketchProvider>
             </ProgressProvider>
           </KeyboardProvider>

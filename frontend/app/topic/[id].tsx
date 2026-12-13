@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import Animated, { FadeIn } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -10,6 +11,7 @@ import { getTopic } from "@/src/data";
 import type { Section } from "@/src/data/types";
 import { hasNarration, useReadAloud } from "@/src/hooks/read-aloud";
 import { SectionSketches } from "@/src/components/section-sketches";
+import { SectionNotes } from "@/src/components/section-notes";
 import { imageQuizCount, labelQuizCount, missedCount } from "@/src/data/quiz";
 import { topicProgress, useProgress } from "@/src/store/progress";
 import { fonts, makeStyles, radius, spacing, useTheme } from "@/src/theme";
@@ -88,7 +90,7 @@ export default function TopicScreen() {
           {reader.error}
         </Text>
       ) : null}
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.xl }]}>
+      <KeyboardAwareScrollView bottomOffset={24} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.xl }]}>
         <View style={styles.progressCard}>
           <View style={styles.rowBetween}>
             <Text style={styles.progressLabel}>Topic progress</Text>
@@ -190,6 +192,7 @@ export default function TopicScreen() {
                       <Text style={styles.pointText}>{pt}</Text>
                     </View>
                   ))}
+                  <SectionNotes sectionId={s.id} accent={accent} />
                   <SlideStrip images={s.images} testIDPrefix={`section-${s.id}`} />
                   <SectionSketches section={s} />
                   <PressableScale
@@ -228,7 +231,7 @@ export default function TopicScreen() {
               );
             })}
         {tab === "mnemonics" ? <Text style={styles.footnote}>Some mnemonics are memory aids created for this guide.</Text> : null}
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </View>
   );
 }

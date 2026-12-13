@@ -1,0 +1,31 @@
+{
+  "summary": "Frontend-only Playwright test at 390x844 of the per-section 'My notes' feature. ALL REQUESTED FLOWS PASSED. On /topic/liver, all 17 expanded section cards show section-add-note-{id} (44px tall), placed under the bullets and above the picture strip. Tapping it opens section-note-editor with section-note-input focused. Multi-line typing works. Done shows section-my-note-text with the exact text ('TEST_line one\\nTEST_line two'). Tapping the saved note reopens the editor prefilled, and edits are saved. Clearing the text and tapping Done removes the note, brings back the 'Add my notes' button, and leaves localStorage as '{}'. The note autosaves to sono_study_my_notes_v1 and survives a reload. Notes are kept per section (none on liver-s2) and per chapter (spleen has 0 notes and 12 add buttons). REGRESSION PASSED: collapsing a section with the editor open keeps the note. Minimize all / expand all work. Bookmark, mark-read, the slide-viewer zoom, the 'My sketches' row, read-aloud (no error) and resume listening all work. The page scrolls (scrollTop 248 -> 3248). The Mnemonics tab (7 cards) has no note UI. Notes do not show in /flashcards/liver or /quiz/liver. No page errors. Only minor issues were found (see below).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SectionNotes input", "issue": "When the note is empty, a leading space or newline is removed straight away. Typing ' hi' gives 'hi', so a note cannot start with a blank line or indent. Cause: setNote deletes notes that are only whitespace, and the input is controlled by note?.text. Reference: src/components/section-notes.tsx:45-46, src/store/my-notes.tsx:46", "testID": "section-note-input-{id}", "priority": "low"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Topic notes - My notes card", "issues": ["The 'My notes' label is 13px bold in the chapter accent colour (orange for Liver) on the cream surfaceTertiary/surface background. The contrast looks below 4.5:1. Consider onSurface for the label and keeping the accent only for the icon and border.", "On web, the multiline TextInput shows the browser's default black focus outline inside the accent-bordered editor (cosmetic, web only)."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "(Low) Keep a local draft state in SectionNotes, or only delete empty/whitespace notes on Done/unmount, so that leading whitespace or newlines are not removed while typing.",
+    "(Low) Flush the pending debounced save on unmount or AppState change. The code comment says the latest text is kept if the app closes, but no flush is implemented.",
+    "(Low) Increase the contrast of the 'My notes' label text."
+  ],
+  "critical_code_review_comments": [
+    "my-notes.tsx: the 400ms debounce has no flush on AppState 'background'. On native, text typed within 400ms of the app being killed is lost.",
+    "_layout.tsx: KeyboardProvider wraps the tree correctly for KeyboardAwareScrollView. The indentation of the MyNotesProvider children is inconsistent (cosmetic).",
+    "No deprecated Expo packages were detected."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (no backend)", "frontend": "100% of requested flows"},
+  "seed_data_creation": "TEST_ notes on liver-s1 and liver-s3 were created and then cleared in the test browser's localStorage (final value '{}'). Bookmark and read were toggled on liver-s3 and toggled back.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Notes are stored in localStorage sono_study_my_notes_v1 as double-encoded JSON {sectionId:{text,updatedAt}}. Wait about 1.2s after typing before reload. Image testIDs are section-{sectionId}-image-{n}, and the viewer is slide-viewer. The editor unmounts when its section is collapsed, which is expected."
+}

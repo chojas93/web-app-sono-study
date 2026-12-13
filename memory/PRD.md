@@ -85,3 +85,4 @@ Build the same study guide app as "slide-study-1" from 5 PDFs (Abdominal Sonogra
 - Quiz resume: src/store/quiz-sessions.ts (key sono_study_quiz_sessions_v1, per recordId|topics|mode); quiz screen shows quiz-resume-prompt with quiz-resume-continue / quiz-resume-restart; session saved after each answer, cleared on finish/retry/start over.
 - Hernia flashcards: 10 cards appended to GI deck (gi-c19..gi-c28).
 - Hernia quiz: 9 MCQs appended to GI chapter quiz (options shuffled at runtime).
+- My notes per section: src/store/my-notes.tsx (key sono_study_my_notes_v1, debounced autosave), src/components/section-notes.tsx under section points (section-add-note-{id}, section-note-input-{id}, section-note-done-{id}, section-my-note-{id}); topic screen uses KeyboardAwareScrollView.
