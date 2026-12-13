@@ -34,10 +34,16 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
   const history = useRef<Stroke[][]>([]);
   const work = useRef<Stroke[]>(note.strokes); // strokes while erasing (saved on pen-up)
 
-  // Touch position inside the pad itself (stays correct while the page scrolls).
-  const point = (e: { nativeEvent: { locationX: number; locationY: number } }) => {
-    const s = box.current.scale;
-    return [Math.round(e.nativeEvent.locationX / s), Math.round(e.nativeEvent.locationY / s)];
+  // Touch position inside the pad. The pad's screen offset is fixed at pen-down (the page can't scroll while
+  // drawing), then moves use pageX/pageY — Android tablets report jumpy locationX/Y during a move.
+  type Touch = { nativeEvent: { locationX: number; locationY: number; pageX: number; pageY: number } };
+  const start = (e: Touch) => {
+    const n = e.nativeEvent;
+    box.current = { ...box.current, x: n.pageX - n.locationX, y: n.pageY - n.locationY };
+  };
+  const point = (e: Touch) => {
+    const { x, y, scale: s } = box.current;
+    return [Math.round((e.nativeEvent.pageX - x) / s), Math.round((e.nativeEvent.pageY - y) / s)];
   };
   const save = (strokes: Stroke[]) => setInk(sectionId, { ...state.current.note, strokes });
 
@@ -47,9 +53,12 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
         onStartShouldSetPanResponder: () => true,
         onStartShouldSetPanResponderCapture: () => true,
         onMoveShouldSetPanResponder: () => true,
+        onMoveShouldSetPanResponderCapture: () => true,
         onPanResponderTerminationRequest: () => false,
+        onShouldBlockNativeResponder: () => true,
         onPanResponderGrant: (e) => {
           onDrawing(true);
+          start(e);
           history.current = [...history.current.slice(-49), state.current.note.strokes];
           work.current = state.current.note.strokes;
           const p = point(e);
@@ -126,7 +135,7 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
         ref={padRef}
         onLayout={(e) => {
           setWidth(e.nativeEvent.layout.width);
-          box.current = { x: 0, y: 0, scale: e.nativeEvent.layout.width / INK_W };
+          box.current = { ...box.current, scale: e.nativeEvent.layout.width / INK_W };
         }}
         style={[styles.paper, { height: width ? note.h * scale : 400 }]}
         testID={`ink-canvas-${sectionId}`}

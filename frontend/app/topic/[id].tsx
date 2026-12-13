@@ -32,7 +32,7 @@ export default function TopicScreen() {
   const reader = useReadAloud(topic?.id ?? "", topic?.sections ?? NO_SECTIONS);
   // Tablets: handwriting pad beside each section's material (scrolling pauses while writing).
   const { width: screenW } = useWindowDimensions();
-  const tablet = screenW >= 700; // includes iPad mini held upright (744pt)
+  const tablet = screenW >= 600; // Android's tablet breakpoint (7–8" tablets ~600dp); iPad mini is 744pt
   const [drawing, setDrawing] = useState(false);
 
   if (!topic) {
