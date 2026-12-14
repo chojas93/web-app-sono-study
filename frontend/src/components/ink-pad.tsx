@@ -1,6 +1,6 @@
 import { type ComponentRef, useMemo, useRef, useState } from "react";
 import { type GestureResponderEvent, PanResponder, Pressable, Text, View } from "react-native";
-import Svg, { Line, Path } from "react-native-svg";
+import Svg, { Path } from "react-native-svg";
 
 import { Ionicons, PressableScale } from "@/src/components/ui";
 import { INK_DEFAULT_H, INK_W, type InkNote, useMyNotes } from "@/src/store/my-notes";
@@ -8,11 +8,19 @@ import type { Stroke } from "@/src/store/sketches";
 import { fonts, makeStyles, radius, spacing, useTheme } from "@/src/theme";
 import { eraseAt, INKS, ring, toPath } from "@/src/utils/ink";
 
-// Lined paper stays white in both themes so ink colours always read the same.
-const PAPER = "#FFFFFF";
-const RULE = "#DCE6F2";
+// Page colours are light tints that stay the same in both themes, so ink colours always read the same.
+export const PAPERS = [
+  { c: "#FFFFFF", label: "White" },
+  { c: "#FBF4E2", label: "Cream" },
+  { c: "#FFF6BF", label: "Yellow" },
+  { c: "#E3F5E9", label: "Mint" },
+  { c: "#E3EFFC", label: "Blue" },
+  { c: "#FCE6EE", label: "Pink" },
+  { c: "#ECECEC", label: "Grey" },
+];
 const ERASER = 26;
-const LINE_GAP = 56;
+const MIN_STEP = 0.8; // ignore pen jitter smaller than this (pad units)
+const SMOOTH = 0.55; // share of each new pen point kept (the rest follows the previous point)
 const PEN_SIZES = [
   { w: 2, label: "Thin" },
   { w: 3.5, label: "Medium" },
@@ -48,6 +56,7 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
   const box = useRef({ x: 0, y: 0, scale: 1 });
   const padRef = useRef<ComponentRef<typeof View>>(null);
   const pts = useRef<number[][]>([]);
+  const lastRaw = useRef<number[] | null>(null);
   const touchId = useRef<number | undefined>(undefined);
   const lastPointer = useRef<string | undefined>(undefined); // "pen" | "touch" | "mouse" from the pointer event
   const brush = mode === "highlight" && inkPrefs.highlighter ? { color: hl, width: HIGHLIGHT_W } : { color, width: inkPrefs.size };
@@ -69,7 +78,7 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
   const point = (e: Touch) => {
     const n = e.nativeEvent.touches?.find((t) => t.identifier === touchId.current) ?? e.nativeEvent;
     const { x, y, scale: s } = box.current;
-    return [Math.round((n.pageX - x) / s), Math.round((n.pageY - y) / s)];
+    return [(n.pageX - x) / s, (n.pageY - y) / s];
   };
   const save = (strokes: Stroke[]) => setInk(sectionId, { ...state.current.note, strokes });
 
@@ -94,6 +103,7 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
             return;
           }
           pts.current = [p];
+          lastRaw.current = null;
           setLive({ d: toPath(pts.current), ...state.current.brush });
         },
         onPanResponderMove: (e) => {
@@ -103,7 +113,11 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
             setLive({ d: ring(p[0], p[1], ERASER), color: "#9AA0A6", width: 2 });
             return;
           }
-          pts.current.push(p);
+          // Light smoothing: drop sub-pixel jitter and ease each point toward the pen so S Pen lines stay clean.
+          const q = pts.current[pts.current.length - 1];
+          if (Math.hypot(p[0] - q[0], p[1] - q[1]) < MIN_STEP) return;
+          lastRaw.current = p;
+          pts.current.push([q[0] + (p[0] - q[0]) * SMOOTH, q[1] + (p[1] - q[1]) * SMOOTH]);
           setLive({ d: toPath(pts.current), ...state.current.brush });
         },
         onPanResponderRelease: () => finish(),
@@ -121,6 +135,8 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
       else history.current.pop();
       return;
     }
+    if (lastRaw.current) pts.current.push(lastRaw.current); // end exactly where the pen lifted
+    lastRaw.current = null;
     if (pts.current.length) save([...state.current.note.strokes, { d: toPath(pts.current), ...state.current.brush }]);
     pts.current = [];
   }
@@ -147,6 +163,19 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
       <View style={styles.tools}>
         <Ionicons name="pencil" size={16} color={colors.muted} />
         <Text style={styles.label} numberOfLines={1}>Handwritten</Text>
+        <View style={{ flex: 1 }} />
+        <Text style={styles.pageLabel}>Page</Text>
+        {PAPERS.map((pp) => (
+          <Pressable
+            key={pp.c}
+            testID={`ink-paper-${sectionId}-${pp.label.toLowerCase()}`}
+            hitSlop={8}
+            onPress={() => setInkPrefs({ paper: pp.c })}
+            accessibilityLabel={`${pp.label} page`}
+            accessibilityState={{ selected: inkPrefs.paper === pp.c }}
+            style={[styles.paperDot, { backgroundColor: pp.c }, inkPrefs.paper === pp.c && { borderColor: colors.brandPrimary, borderWidth: 3 }]}
+          />
+        ))}
         {inkPrefs.stylusOnly ? (
           <View style={styles.badge} testID={`ink-stylus-badge-${sectionId}`}>
             <Ionicons name="hand-left" size={12} color={colors.onBrandPrimary} />
@@ -222,7 +251,7 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
         onPointerDown={(e) => {
           lastPointer.current = e.nativeEvent.pointerType;
         }}
-        style={[styles.paper, { height: width ? note.h * scale : 400 }]}
+        style={[styles.paper, { backgroundColor: inkPrefs.paper, height: width ? note.h * scale : 400 }]}
         testID={`ink-canvas-${sectionId}`}
         {...responder.panHandlers}
       >
@@ -238,13 +267,9 @@ export function InkPad({ sectionId, onDrawing }: { sectionId: string; onDrawing:
 
 // Read-only drawing of a handwritten page (also used by the pad while writing). Fills its parent's width.
 export function InkView({ strokes, h, live }: { strokes: Stroke[]; h: number; live?: Stroke | null }) {
-  const rules = Array.from({ length: Math.floor(h / LINE_GAP) }, (_, i) => (i + 1) * LINE_GAP);
   const layered = [...strokes.filter(isHighlight), ...strokes.filter((s) => !isHighlight(s))];
   return (
     <Svg width="100%" height="100%" viewBox={`0 0 ${INK_W} ${h}`} pointerEvents="none">
-      {rules.map((y) => (
-        <Line key={y} x1={0} y1={y} x2={INK_W} y2={y} stroke={RULE} strokeWidth={1.5} />
-      ))}
       {layered.map((s, i) => (
         <Path key={i} d={s.d} stroke={s.color} strokeWidth={s.width} strokeLinecap="round" strokeLinejoin="round" fill="none" />
       ))}
@@ -252,7 +277,6 @@ export function InkView({ strokes, h, live }: { strokes: Stroke[]; h: number; li
     </Svg>
   );
 }
-export const INK_PAPER = PAPER;
 
 const useStyles = makeStyles((c) => ({
   wrap: { gap: spacing.sm },
@@ -265,7 +289,9 @@ const useStyles = makeStyles((c) => ({
   divider: { width: 1, height: 28, backgroundColor: c.border },
   tool: { width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: c.surfaceTertiary },
   marker: { width: 30, height: 30, borderRadius: radius.sm, borderWidth: 2, borderColor: "transparent" },
-  paper: { width: "100%", backgroundColor: PAPER, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, overflow: "hidden", userSelect: "none", touchAction: "none" },
+  pageLabel: { fontFamily: fonts.text, fontSize: 12, fontWeight: "600", color: c.muted },
+  paperDot: { width: 24, height: 24, borderRadius: 12, borderWidth: 1, borderColor: c.border },
+  paper: { width: "100%", borderRadius: radius.md, borderWidth: 1, borderColor: c.border, overflow: "hidden", userSelect: "none", touchAction: "none" },
   more: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: spacing.xs, minHeight: 44, borderRadius: radius.pill, borderWidth: 1.5, borderStyle: "dashed", borderColor: c.brandPrimary },
   moreText: { fontFamily: fonts.text, fontSize: 14, fontWeight: "600" },
 }));

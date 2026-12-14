@@ -43,7 +43,7 @@ export const eraseAt = (strokes: Stroke[], x: number, y: number, r: number) => {
     pts.forEach((p) =>
       hit(p)
         ? pieces[pieces.length - 1].length && pieces.push([])
-        : pieces[pieces.length - 1].push(p.map((v) => Math.round(v))),
+        : pieces[pieces.length - 1].push(p),
     );
     return pieces
       .filter((pc) => pc.length > 1)
@@ -55,14 +55,16 @@ export const eraseAt = (strokes: Stroke[], x: number, y: number, r: number) => {
 export const ring = (x: number, y: number, r: number) =>
   `M${x - r} ${y} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
 
+// Coordinates keep one decimal so fine handwriting isn't snapped to a coarse grid.
+const f = (v: number) => String(Math.round(v * 10) / 10);
 export const toPath = (pts: number[][]) => {
-  if (pts.length === 1) return `M${pts[0][0]} ${pts[0][1]} l0.1 0`;
-  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  if (pts.length === 1) return `M${f(pts[0][0])} ${f(pts[0][1])} l0.1 0`;
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
   for (let i = 1; i < pts.length - 1; i++) {
     const mx = (pts[i][0] + pts[i + 1][0]) / 2;
     const my = (pts[i][1] + pts[i + 1][1]) / 2;
-    d += ` Q${pts[i][0]} ${pts[i][1]} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+    d += ` Q${f(pts[i][0])} ${f(pts[i][1])} ${f(mx)} ${f(my)}`;
   }
   const l = pts[pts.length - 1];
-  return d + ` L${l[0]} ${l[1]}`;
+  return d + ` L${f(l[0])} ${f(l[1])}`;
 };
