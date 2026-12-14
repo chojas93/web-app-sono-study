@@ -821,6 +821,24 @@
   dependencies:
     node-forge "^1.4.0"
 
+"@expo/config-plugins@^58.0.14":
+  version "58.0.14"
+  resolved "https://registry.yarnpkg.com/@expo/config-plugins/-/config-plugins-58.0.14.tgz#0b8fd64240a8a724820993f347c03418ed058e06"
+  integrity sha512-2R96Wy16bE3tty+LibRcYQf/0EuX1UvlmdlQfcsE1YuGiBzjAAX0pUATzys+J8+V7iSmohRITAWNOrjR/42yFQ==
+  dependencies:
+    "@expo/config-types" "^58.0.3"
+    "@expo/json-file" "~11.2.1"
+    "@expo/plist" "^0.10.2"
+    "@expo/require-utils" "^58.0.6"
+    "@expo/sdk-runtime-versions" "^1.0.1"
+    chalk "^4.1.2"
+    debug "^4.3.5"
+    semver "^7.7.4"
+    slugify "^1.6.6"
+    tinyglobby "^0.2.15"
+    xcode "^4.0.0"
+    xml2js "0.6.0"
+
 "@expo/config-plugins@~58.0.10":
   version "58.0.10"
   resolved "https://registry.yarnpkg.com/@expo/config-plugins/-/config-plugins-58.0.10.tgz#d38031fd190227866ca72578a2ed2d1260e5c8ff"
@@ -1107,6 +1125,14 @@
   dependencies:
     "@xmldom/xmldom" "^0.8.8"
     base64-js "^1.5.1"
+    xmlbuilder "^15.1.1"
+
+"@expo/plist@^0.10.2":
+  version "0.10.2"
+  resolved "https://registry.yarnpkg.com/@expo/plist/-/plist-0.10.2.tgz#c96d5ed5b54aca61002b3cd263980a5e16e43685"
+  integrity sha512-kaCDdGLtezkt5s1w7iCaISNJ+RkNac/1yBYYE8XyXLSJu3czGHZKzJGQ8fFOrpEGm6GdlIHFpzVeiF01ZVyHyg==
+  dependencies:
+    "@xmldom/xmldom" "^0.8.8"
     xmlbuilder "^15.1.1"
 
 "@expo/prebuild-config@^58.0.15":
@@ -3340,6 +3366,11 @@ expo-modules-macros@0.22.0:
     "@expo/modules-macros-win32-arm64" "0.22.0"
     "@expo/modules-macros-win32-x64" "0.22.0"
 
+expo-print@~58.0.9:
+  version "58.0.9"
+  resolved "https://registry.yarnpkg.com/expo-print/-/expo-print-58.0.9.tgz#d4faeff3094714c0fc0364c1ef6586cffbf27594"
+  integrity sha512-LkjyzbbpTd9oaxZOIx7pIiZtPRZgp1FOG1B1akTs0i+2HfT5UNyVFNKgsfQKa/7Xo+Ec9+Pr73SLwRbYEtBL9Q==
+
 expo-router@58.0.25:
   version "58.0.25"
   resolved "https://registry.yarnpkg.com/expo-router/-/expo-router-58.0.25.tgz#6104ae44e3d6eee350f4bdada8a5ddbc12b696d4"
@@ -3373,6 +3404,15 @@ expo-server@^58.0.5:
   version "58.0.5"
   resolved "https://registry.yarnpkg.com/expo-server/-/expo-server-58.0.5.tgz#56ffd7b6a5bdba8492d4108e864966676376d657"
   integrity sha512-FHYecxfGOuAhacHcanR6qCN8Cln9S+FFulcYetLu3ddDg55ohuCsMZ9U4Egzwdm+A2o6N+MdSoJKquBC5F9NIg==
+
+expo-sharing@~58.0.24:
+  version "58.0.24"
+  resolved "https://registry.yarnpkg.com/expo-sharing/-/expo-sharing-58.0.24.tgz#19e27fb167e977eea2e44df9005035767d7240c2"
+  integrity sha512-Wn4zdt+2l2uoKI7k/BZc3INnWdXjOg2ig4W2Sh6dd7PFpVI/e7dADjX/XpyjcDMqFyfPZKOObpEPsvqvV+41fQ==
+  dependencies:
+    "@expo/config-plugins" "^58.0.14"
+    "@expo/config-types" "^58.0.3"
+    "@expo/plist" "^0.10.2"
 
 expo-splash-screen@58.0.11:
   version "58.0.11"
