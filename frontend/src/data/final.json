@@ -1,0 +1,1362 @@
+[
+{
+"section": "Face and Neck",
+"q": "Which ultrasound feature is most suggestive of malignant thyroid nodule?",
+"options": [
+"Eggshell calcifications",
+"Hyperechogenicity",
+"Taller-than-wide shape",
+"Peripheral halo"
+],
+"answer": 2,
+"explanations": [
+"Eggshell calcifications are usually associated with benign, degenerating nodules; interrupted rim calcification can be suspicious, but classic eggshell calcification is not the most suggestive malignant feature.",
+"Hyperechogenicity generally favors benignity; malignant thyroid nodules are more often markedly hypoechoic relative to the thyroid parenchyma.",
+"A taller-than-wide shape indicates growth across tissue planes and is a classic suspicious feature for thyroid malignancy, especially papillary carcinoma.",
+"A thin peripheral halo is more commonly seen with benign adenomas or encapsulated nodules, not as a primary sign of malignancy."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Which nerve lies medial to the thyroid gland and lateral to the trachea?",
+"options": [
+"Vagus nerve",
+"Hypoglossal nerve",
+"Recurrent laryngeal nerve",
+"Accessory nerve"
+],
+"answer": 2,
+"explanations": [
+"The vagus nerve lies within the carotid sheath between the carotid artery and internal jugular vein, not immediately medial to the thyroid and lateral to the trachea.",
+"The hypoglossal nerve is a suprahyoid neck nerve and is not located in the tracheoesophageal groove adjacent to the thyroid.",
+"The recurrent laryngeal nerve courses in the tracheoesophageal groove, medial to the thyroid gland and lateral to the trachea.",
+"The accessory nerve runs in the posterior triangle toward the sternocleidomastoid and trapezius, not adjacent to the thyroid-tracheal interface."
+]
+},
+{
+"section": "Face and Neck",
+"q": "The most common type of thyroid carcinoma is:",
+"options": [
+"Medullary carcinoma",
+"Anaplastic carcinoma",
+"Follicular carcinoma",
+"Papillary carcinoma"
+],
+"answer": 3,
+"explanations": [
+"Medullary carcinoma is much less common and arises from parafollicular C-cells rather than follicular epithelium.",
+"Anaplastic carcinoma is rare but highly aggressive; it is not the most common thyroid malignancy.",
+"Follicular carcinoma is less common than papillary carcinoma and more often spreads hematogenously.",
+"Papillary carcinoma is the most common thyroid cancer, accounting for the large majority of differentiated thyroid malignancies."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Which salivary gland is most commonly affected by sialolithiasis?",
+"options": [
+"Parotid",
+"Sublingual",
+"Submandibular",
+"Buccal"
+],
+"answer": 2,
+"explanations": [
+"Parotid stones occur but are less common because parotid saliva is more serous and the duct anatomy is less prone to stone formation.",
+"Sublingual gland stones are uncommon compared with submandibular gland stones.",
+"The submandibular gland is most commonly affected because Wharton duct is long and ascending, and the gland produces more viscous saliva.",
+"There is no major salivary gland termed the buccal gland commonly implicated as the primary site of sialolithiasis."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Thyroglossal duct cysts typically appear:",
+"options": [
+"Lateral to midline",
+"Midline near hyoid",
+"Behind sternum",
+"Near carotid bifurcation"
+],
+"answer": 1,
+"explanations": [
+"A lateral neck cyst suggests a branchial cleft anomaly rather than a typical thyroglossal duct cyst.",
+"Thyroglossal duct cysts classically occur in the midline, usually near or just below the hyoid bone along the tract of thyroid descent.",
+"A retrosternal location is not the typical presentation of a thyroglossal duct cyst.",
+"A lesion near the carotid bifurcation suggests a carotid body tumor or lateral neck mass, not a thyroglossal duct cyst."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Which artery primarily supplies the thyroid gland?",
+"options": [
+"Facial artery",
+"Superior thyroid artery",
+"Maxillary artery",
+"Occipital artery"
+],
+"answer": 1,
+"explanations": [
+"The facial artery supplies facial structures, not the thyroid gland as its primary arterial source.",
+"The superior thyroid artery, a branch of the external carotid artery, is a primary arterial supply to the thyroid gland.",
+"The maxillary artery supplies deep facial structures and is not a main thyroid vessel.",
+"The occipital artery supplies posterior scalp and neck structures, not the thyroid gland."
+]
+},
+{
+"section": "Face and Neck",
+"q": "What is the classic sonographic appearance of Graves' disease?",
+"options": [
+"Nodular hyperechoic gland",
+"Heterogeneous gland with hypervascularity",
+"Posterior shadowing masses",
+"Anechoic nodules"
+],
+"answer": 1,
+"explanations": [
+"A nodular hyperechoic gland is not the classic pattern of Graves’ disease, which is usually diffuse rather than focal.",
+"Graves’ disease typically shows a diffusely heterogeneous or mildly hypoechoic enlarged gland with marked hypervascularity, the so-called thyroid inferno.",
+"Posterior shadowing masses suggest calcified or dense focal lesions, not diffuse autoimmune hyperthyroidism.",
+"Anechoic nodules are cystic lesions and are not characteristic of Graves’ disease."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Parathyroid adenomas most commonly appear:",
+"options": [
+"Hypervascular and hypoechoic posterior to thyroid",
+"Calcified cyst near trachea",
+"Hyperechoic intrathyroid mass",
+"Anechoic mass anterior to thyroid"
+],
+"answer": 0,
+"explanations": [
+"Parathyroid adenomas usually appear as oval, hypoechoic, hypervascular lesions located posterior or inferior to the thyroid gland.",
+"A calcified cyst near the trachea is not the usual appearance of a parathyroid adenoma.",
+"Parathyroid adenomas are usually extrathyroidal and hypoechoic, not hyperechoic intrathyroid masses.",
+"An anechoic anterior thyroid mass suggests a cystic lesion, not the typical solid posterior parathyroid adenoma."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Which thyroid pathology is associated with ‘microcalcifications’?",
+"options": [
+"Hashimoto thyroiditis",
+"Papillary carcinoma",
+"Goiter",
+"Benign adenoma"
+],
+"answer": 1,
+"explanations": [
+"Hashimoto thyroiditis more often causes diffuse heterogeneity and pseudonodules rather than true punctate microcalcifications within a malignant nodule.",
+"Papillary thyroid carcinoma is classically associated with microcalcifications, representing psammoma bodies.",
+"Goiter may contain colloid or coarse calcifications, but microcalcifications specifically raise concern for papillary carcinoma.",
+"Benign adenomas can have a halo and sometimes coarse degeneration, but microcalcifications are suspicious rather than benign."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Branchial cleft cysts are usually located:",
+"options": [
+"Midline near hyoid",
+"Lateral neck near angle of mandible",
+"Suprasternal notch",
+"Carotid sheath"
+],
+"answer": 1,
+"explanations": [
+"A midline cyst near the hyoid is typical of a thyroglossal duct cyst, not a branchial cleft cyst.",
+"Branchial cleft cysts are usually lateral neck masses, often near the angle of the mandible along the anterior border of the sternocleidomastoid.",
+"The suprasternal notch is not the usual location for a branchial cleft cyst.",
+"Although some branchial anomalies relate to the carotid space, the classic branchial cleft cyst location is lateral near the mandibular angle, not simply the carotid sheath."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Which lymph node appearance suggests malignancy?",
+"options": [
+"Oval with fatty hilum",
+"Round, hypoechoic without hilum",
+"Elongated with central hilum",
+"Isoechoic with thin capsule"
+],
+"answer": 1,
+"explanations": [
+"An oval node with preserved fatty hilum is a typical benign appearance.",
+"A round, hypoechoic node lacking an echogenic hilum is suspicious for malignant infiltration or metastatic disease.",
+"An elongated node with a central fatty hilum is more consistent with a reactive or benign node.",
+"Isoechoic nodes with a thin cortex are not classic malignant morphology; malignancy usually alters shape, hilum, and cortical appearance."
+]
+},
+{
+"section": "Face and Neck",
+"q": "What sign is characteristic of Hashimoto thyroiditis?",
+"options": [
+"Thyroid inferno",
+"Microcalcifications",
+"Heterogeneous gland with micronodules",
+"Anechoic nodules only"
+],
+"answer": 2,
+"explanations": [
+"Thyroid inferno refers to marked diffuse hypervascularity of Graves’ disease, not Hashimoto thyroiditis.",
+"Microcalcifications are more characteristic of papillary carcinoma than Hashimoto thyroiditis.",
+"Hashimoto thyroiditis commonly shows diffuse heterogeneity with multiple small hypoechoic micronodules or pseudonodules.",
+"Hashimoto disease is a diffuse inflammatory process, so isolated anechoic nodules only would not be the characteristic pattern."
+]
+},
+{
+"section": "Face and Neck",
+"q": "The parotid gland is primarily drained by which duct?",
+"options": [
+"Bartholin duct",
+"Wharton duct",
+"Stensen duct",
+"Parotid venous duct"
+],
+"answer": 2,
+"explanations": [
+"Bartholin duct is the major duct of the sublingual gland, not the parotid gland.",
+"Wharton duct drains the submandibular gland, not the parotid gland.",
+"Stensen duct is the excretory duct of the parotid gland and opens opposite the upper second molar.",
+"Parotid venous duct is not a recognized salivary duct structure."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Which thyroid cancer arises from parafollicular C‑cells?",
+"options": [
+"Papillary",
+"Medullary",
+"Follicular",
+"Anaplastic"
+],
+"answer": 1,
+"explanations": [
+"Papillary carcinoma arises from follicular epithelial cells, not parafollicular C-cells.",
+"Medullary carcinoma arises from parafollicular C-cells and may produce calcitonin.",
+"Follicular carcinoma also arises from follicular cells, not C-cells.",
+"Anaplastic carcinoma is an undifferentiated epithelial malignancy, not a C-cell tumor."
+]
+},
+{
+"section": "Face and Neck",
+"q": "A thyroglossal duct cyst moves with:",
+"options": [
+"Chewing",
+"Swallowing and tongue protrusion",
+"Deep breathing",
+"Neck flexion"
+],
+"answer": 1,
+"explanations": [
+"Chewing does not classically move a thyroglossal duct cyst.",
+"A thyroglossal duct cyst characteristically elevates with swallowing and tongue protrusion because of its attachment to the hyoid tract.",
+"Deep breathing is not the classic maneuver that demonstrates thyroglossal duct cyst mobility.",
+"Neck flexion does not specifically cause the characteristic movement of a thyroglossal duct cyst."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Which ultrasound feature favors benign thyroid nodule?",
+"options": [
+"Microcalcifications",
+"Taller‑than‑wide",
+"Peripheral halo",
+"Irregular margins"
+],
+"answer": 2,
+"explanations": [
+"Microcalcifications are suspicious for papillary carcinoma and do not favor benignity.",
+"A taller-than-wide shape is a classic suspicious feature for malignancy.",
+"A smooth peripheral halo is a benign-favoring feature often seen with adenomas or encapsulated nodules.",
+"Irregular margins are suspicious for invasion and therefore favor malignancy rather than benignity."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Salivary gland tumors most commonly occur in:",
+"options": [
+"Submandibular gland",
+"Parotid gland",
+"Sublingual gland",
+"Buccal gland"
+],
+"answer": 1,
+"explanations": [
+"Submandibular gland tumors occur but are less common than parotid tumors.",
+"The parotid gland is the most common site of salivary gland tumors overall.",
+"Sublingual gland tumors are uncommon; when present, a higher proportion are malignant, but they are not the most common overall.",
+"Buccal gland is not a major salivary gland and is not the most common site of salivary neoplasms."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Which condition shows ‘snowstorm’ appearance on ultrasound?",
+"options": [
+"Hashimoto thyroiditis",
+"Graves’ disease",
+"Metastatic lymph nodes",
+"Papillary carcinoma"
+],
+"answer": 3,
+"explanations": [
+"Hashimoto thyroiditis typically shows a heterogeneous micronodular gland, not the described snowstorm pattern.",
+"Graves’ disease classically shows diffuse hypervascularity or thyroid inferno, not a snowstorm appearance.",
+"Metastatic nodes may show cystic change, calcifications, or loss of hilum, but snowstorm is not the classic descriptor.",
+"Papillary carcinoma can produce a snowstorm appearance from innumerable tiny echogenic foci representing psammomatous microcalcifications."
+]
+},
+{
+"section": "Face and Neck",
+"q": "The pyramidal lobe of thyroid extends from:",
+"options": [
+"Isthmus upward",
+"Right lobe downward",
+"Left lobe upward",
+"Carotid sheath"
+],
+"answer": 0,
+"explanations": [
+"The pyramidal lobe commonly extends superiorly from the isthmus or adjacent lobe remnant toward the hyoid.",
+"It does not typically extend downward from the right lobe.",
+"Although it may be slightly left-sided, the classic description is extension upward from the isthmus, not specifically from the left lobe alone.",
+"The carotid sheath is unrelated to the origin of the thyroid pyramidal lobe."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Parathyroid hyperplasia typically involves:",
+"options": [
+"One gland",
+"Two glands",
+"Three glands",
+"All four glands"
+],
+"answer": 3,
+"explanations": [
+"One-gland involvement is more typical of a solitary parathyroid adenoma, not hyperplasia.",
+"Two-gland disease can occur but is not the classic pattern of diffuse hyperplasia.",
+"Three-gland involvement is less typical than multigland, usually four-gland, hyperplasia.",
+"Parathyroid hyperplasia classically affects all four glands, though enlargement may be asymmetric."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Most common malignant salivary tumor:",
+"options": [
+"Warthin tumor",
+"Mucoepidermoid carcinoma",
+"Pleomorphic adenoma",
+"Adenoid cystic carcinoma"
+],
+"answer": 1,
+"explanations": [
+"Warthin tumor is a benign salivary neoplasm, most often in the parotid.",
+"Mucoepidermoid carcinoma is the most common malignant salivary gland tumor.",
+"Pleomorphic adenoma is the most common benign salivary gland tumor, not the most common malignant one.",
+"Adenoid cystic carcinoma is malignant and notable for perineural spread, but it is less common than mucoepidermoid carcinoma."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Hyperparathyroidism lab hallmark:",
+"options": [
+"Low PTH, high calcium",
+"High PTH, high calcium",
+"Normal PTH, low calcium",
+"High PTH, low calcium"
+],
+"answer": 1,
+"explanations": [
+"Low PTH with high calcium suggests a non-parathyroid cause of hypercalcemia, not primary hyperparathyroidism.",
+"Hyperparathyroidism classically shows elevated PTH with elevated serum calcium.",
+"Normal PTH with low calcium does not fit hyperparathyroidism.",
+"High PTH with low calcium is more consistent with secondary hyperparathyroidism, not the usual hallmark asked here."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Which muscle lies posterior to the thyroid gland?",
+"options": [
+"Sternocleidomastoid",
+"Strap muscles",
+"Longus colli",
+"Digastric muscle"
+],
+"answer": 2,
+"explanations": [
+"The sternocleidomastoid lies anterolateral and superficial to the carotid sheath, not directly posterior to the thyroid.",
+"The strap muscles are anterior to the thyroid gland.",
+"The longus colli muscle lies posterior to the thyroid region and is an important landmark in neck sonography.",
+"The digastric muscle is located superiorly in the submandibular region, not posterior to the thyroid gland."
+]
+},
+{
+"section": "Face and Neck",
+"q": "Which finding suggests metastatic lymph node?",
+"options": [
+"Presence of echogenic hilum",
+"Ovoid shape",
+"Microcalcifications within node",
+"Thin cortex"
+],
+"answer": 2,
+"explanations": [
+"A preserved echogenic hilum is generally a benign nodal feature.",
+"An ovoid shape usually favors a benign or reactive node rather than metastasis.",
+"Microcalcifications within a lymph node are highly suspicious for metastatic disease, especially from papillary thyroid carcinoma.",
+"A thin cortex is more typical of a benign lymph node than a metastatic one."
+]
+},
+{
+"section": "Face and Neck",
+"q": "The carotid space contains all EXCEPT:",
+"options": [
+"Internal jugular vein",
+"Vagus nerve",
+"Internal carotid artery",
+"Parotid duct"
+],
+"answer": 3,
+"explanations": [
+"The internal jugular vein is a major component of the carotid space.",
+"The vagus nerve runs within the carotid sheath, so it is part of the carotid space.",
+"The internal carotid artery is a principal carotid space structure.",
+"The parotid duct courses across the face from the parotid gland and is not a content of the carotid space."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Which layer of the bowel wall produces the echogenic interface on ultrasound?",
+"options": [
+"Mucosa",
+"Muscularis mucosa",
+"Submucosa",
+"Serosa"
+],
+"answer": 0,
+"explanations": [
+"The echogenic inner bowel-wall interface is produced by the mucosa/lumen interface, making mucosa the best answer in standard sonographic bowel-layer descriptions.",
+"The muscularis mucosa is a very thin hypoechoic layer and does not create the prominent echogenic interface seen on bowel ultrasound.",
+"The submucosa is typically echogenic, but it corresponds to a deeper bowel-wall layer, not the primary luminal echogenic interface asked here.",
+"The serosa is the thin outer echogenic layer, not the inner echogenic interface adjacent to the lumen."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "The 'target' or 'bull’s-eye' sign is most often associated with:",
+"options": [
+"Appendicitis",
+"Bowel obstruction",
+"Intussusception",
+"Diverticulitis"
+],
+"answer": 2,
+"explanations": [
+"Appendicitis usually appears as a noncompressible blind-ending tubular structure; although transverse views can look target-like, the classic bull’s-eye sign is more associated with intussusception.",
+"Bowel obstruction is characterized more by dilated fluid-filled loops and altered peristalsis than by the classic target or bull’s-eye sign.",
+"Intussusception classically produces the target or bull’s-eye appearance in transverse section due to concentric bowel-within-bowel layers.",
+"Diverticulitis more often shows focal bowel-wall thickening, inflamed echogenic fat, and possibly abscess, not the classic bull’s-eye sign."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Which of the following is a hallmark feature of Crohn’s disease on ultrasound?",
+"options": [
+"Dilated loops of bowel >3 cm",
+"Compressible bowel wall",
+"Hyperemia and non-compressible thickened wall",
+"Anechoic intraluminal debris"
+],
+"answer": 2,
+"explanations": [
+"Dilated loops over 3 cm suggest bowel obstruction rather than the hallmark inflammatory sonographic appearance of Crohn’s disease.",
+"Inflamed bowel in Crohn’s disease is typically stiff and noncompressible, not compressible.",
+"Crohn’s disease commonly shows bowel-wall thickening with hyperemia on Doppler and decreased compressibility from transmural inflammation.",
+"Anechoic intraluminal debris is nonspecific and not a hallmark feature of Crohn’s disease."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "A non-compressible, blind-ending tubular structure in the right lower quadrant measuring >6 mm is consistent with:",
+"options": [
+"Mesenteric cyst",
+"Appendicitis",
+"Meckel’s diverticulum",
+"Crohn’s disease"
+],
+"answer": 1,
+"explanations": [
+"A mesenteric cyst is usually a cystic mass, not a blind-ending tubular structure arising in the right lower quadrant.",
+"Acute appendicitis is diagnosed sonographically by a noncompressible blind-ending tubular appendix measuring greater than 6 mm.",
+"Meckel’s diverticulum may mimic appendicitis but is not the classic blind-ending RLQ tubular structure expected in this description.",
+"Crohn’s disease usually causes segmental bowel-wall thickening, not an isolated blind-ending tubular structure over 6 mm."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Which sign differentiates bowel obstruction from ileus?",
+"options": [
+"Bowel wall thickening",
+"Absence of peristalsis",
+"Free intraperitoneal fluid",
+"Increased peristalsis initially"
+],
+"answer": 3,
+"explanations": [
+"Bowel-wall thickening may occur in many bowel disorders and does not reliably distinguish mechanical obstruction from ileus.",
+"Absence of peristalsis is more typical of paralytic ileus or late obstruction; it is not the key differentiator because early obstruction often has increased activity.",
+"Free intraperitoneal fluid can accompany many abdominal conditions and is not specific for differentiating obstruction from ileus.",
+"Mechanical bowel obstruction often shows initially increased peristalsis as the bowel attempts to overcome the blockage, unlike ileus."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "What finding best indicates bowel perforation on ultrasound?",
+"options": [
+"Dilated bowel loops",
+"Free fluid only",
+"Echogenic foci with comet-tail artifacts under diaphragm",
+"Hypervascular bowel wall"
+],
+"answer": 2,
+"explanations": [
+"Dilated bowel loops may suggest obstruction but do not specifically indicate perforation.",
+"Free fluid alone is nonspecific and can occur with many inflammatory or obstructive abdominal processes.",
+"Free intraperitoneal air can appear as echogenic foci with reverberation/comet-tail artifact beneath the diaphragm, strongly suggesting perforation.",
+"Hypervascular bowel wall reflects inflammation and is not the best sign of perforation."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Which bowel layer corresponds to the hypoechoic outer layer on ultrasound?",
+"options": [
+"Serosa",
+"Submucosa",
+"Mucosa",
+"Muscularis propria"
+],
+"answer": 3,
+"explanations": [
+"The serosa is the thin outer echogenic layer, not the hypoechoic outer bowel-wall layer.",
+"The submucosa is generally echogenic on ultrasound, so it does not match the hypoechoic outer layer.",
+"The mucosa is usually echogenic/hypoechoic depending on sublayer description, but the outer hypoechoic ring corresponds to muscle.",
+"The muscularis propria forms the hypoechoic outer bowel-wall layer in the classic five-layer gut signature."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "The 'gut signature' pattern has how many alternating layers?",
+"options": [
+"3",
+"4",
+"5",
+"6"
+],
+"answer": 2,
+"explanations": [
+"Three layers is too few for the classic sonographic gut signature.",
+"Four layers does not match the standard bowel-wall stratification typically taught in sonography.",
+"The normal gut signature demonstrates five alternating echogenic and hypoechoic layers.",
+"Six layers exceeds the conventional sonographic bowel-wall pattern used in standard references."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Which of the following is a typical ultrasound feature of pseudomyxoma peritonei?",
+"options": [
+"Free simple ascites",
+"Echogenic omental thickening with septations",
+"Anechoic gallbladder wall",
+"Pneumoperitoneum"
+],
+"answer": 1,
+"explanations": [
+"Pseudomyxoma peritonei usually is not simple free ascites; the fluid is gelatinous and often complex or loculated.",
+"Pseudomyxoma peritonei commonly shows complex septated ascites with echogenic implants or omental thickening/scalloping.",
+"Gallbladder wall appearance is unrelated to the typical sonographic findings of pseudomyxoma peritonei.",
+"Pneumoperitoneum indicates free air, not the mucinous peritoneal implants and complex fluid of pseudomyxoma peritonei."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "The 'creeping fat' sign in Crohn’s disease refers to:",
+"options": [
+"Fat necrosis around mesentery",
+"Echogenic hypertrophied mesenteric fat",
+"Calcified lymph nodes",
+"Inflamed omentum"
+],
+"answer": 1,
+"explanations": [
+"Creeping fat does not mean fat necrosis; it refers to expansion of mesenteric fat adjacent to diseased bowel.",
+"Creeping fat describes echogenic hypertrophied mesenteric fat encasing or bordering inflamed bowel in Crohn’s disease.",
+"Calcified lymph nodes are not the meaning of the creeping fat sign.",
+"Inflamed omentum is not the specific mesenteric fat proliferation referred to as creeping fat in Crohn’s disease."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Which muscle is most superficial in the lateral abdominal wall?",
+"options": [
+"Internal oblique",
+"Transversus abdominis",
+"Rectus abdominis",
+"External oblique"
+],
+"answer": 3,
+"explanations": [
+"The internal oblique lies deep to the external oblique in the lateral abdominal wall.",
+"Transversus abdominis is the deepest of the three lateral abdominal wall muscles.",
+"Rectus abdominis is an anterior midline muscle, not the most superficial lateral abdominal wall muscle.",
+"External oblique is the most superficial muscle of the lateral abdominal wall."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Which structure forms the posterior boundary of the rectus sheath below the arcuate line?",
+"options": [
+"Transversalis fascia",
+"Internal oblique",
+"Transversus abdominis",
+"External oblique"
+],
+"answer": 0,
+"explanations": [
+"Below the arcuate line, the posterior rectus sheath is absent and only the transversalis fascia lies posterior to rectus abdominis.",
+"Internal oblique contributes to the sheath above the arcuate line, but below it the aponeuroses pass anteriorly.",
+"Transversus abdominis contributes to the posterior sheath above the arcuate line, not below it.",
+"External oblique is part of the anterior sheath and does not form the posterior boundary below the arcuate line."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "A hernia that protrudes lateral to the inferior epigastric vessels is:",
+"options": [
+"Direct inguinal",
+"Indirect inguinal",
+"Femoral",
+"Spigelian"
+],
+"answer": 1,
+"explanations": [
+"A direct inguinal hernia protrudes medial to the inferior epigastric vessels through Hesselbach’s triangle.",
+"An indirect inguinal hernia courses lateral to the inferior epigastric vessels through the deep inguinal ring.",
+"A femoral hernia lies below the inguinal ligament and is not defined by being lateral to the inferior epigastric vessels.",
+"A Spigelian hernia occurs along the semilunar line, not in relation to the inferior epigastric vessel distinction of inguinal hernias."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Which finding is most specific for herniated bowel on ultrasound?",
+"options": [
+"Anechoic mass",
+"Echogenic fat",
+"Peristalsis within hernia sac",
+"Posterior acoustic enhancement"
+],
+"answer": 2,
+"explanations": [
+"An anechoic mass suggests fluid rather than herniated bowel and is nonspecific.",
+"Echogenic fat may indicate herniated omentum, but it is not the most specific sign of bowel within a hernia sac.",
+"Visible peristalsis within the hernia sac is highly specific for herniated bowel.",
+"Posterior acoustic enhancement suggests fluid transmission and is not a specific sign of bowel herniation."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Spigelian hernias typically occur:",
+"options": [
+"Along the semilunar line",
+"Through the linea alba",
+"Below the inguinal ligament",
+"Between rectus and psoas"
+],
+"answer": 0,
+"explanations": [
+"Spigelian hernias occur through the Spigelian fascia along the semilunar line, often in the lower abdomen.",
+"Hernias through the linea alba are epigastric, not Spigelian.",
+"Hernias below the inguinal ligament are typically femoral rather than Spigelian.",
+"The space between rectus and psoas is not the typical site of a Spigelian hernia."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "A hypoechoic fluid collection with internal echoes and no peristalsis near a surgical site suggests:",
+"options": [
+"Hematoma",
+"Abscess",
+"Seroma",
+"Pseudocyst"
+],
+"answer": 1,
+"explanations": [
+"A hematoma can be complex, but near a surgical site a fluid collection with internal echoes is less specific than abscess when infection is considered.",
+"A postoperative abscess often appears as a hypoechoic or complex fluid collection with internal echoes/debris and no peristalsis.",
+"A seroma is usually more anechoic or simple, with fewer internal echoes than an abscess.",
+"A pseudocyst is not the typical diagnosis for a nonspecific postoperative abdominal wall collection."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "The hallmark sonographic finding of intussusception in transverse view is:",
+"options": [
+"Pseudokidney sign",
+"Sandwich sign",
+"Target sign",
+"Doughnut sign"
+],
+"answer": 2,
+"explanations": [
+"The pseudokidney sign is typically the longitudinal appearance of intussusception or a bowel mass, not the classic transverse hallmark.",
+"Sandwich sign is a longitudinal descriptor and not the hallmark transverse finding.",
+"In transverse view, intussusception classically shows the target sign with concentric rings.",
+"Doughnut sign is a synonym used by some, but standard sonography texts most commonly cite target sign as the hallmark transverse finding."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "The 'pseudokidney sign' refers to:",
+"options": [
+"Enlarged lymph nodes",
+"Intussuscepted bowel in longitudinal view",
+"Crohn’s disease",
+"Appendicitis"
+],
+"answer": 1,
+"explanations": [
+"Enlarged lymph nodes do not produce the classic pseudokidney sign.",
+"The pseudokidney sign refers to the longitudinal sonographic appearance of intussusception, where bowel layers mimic a kidney shape.",
+"Crohn’s disease may thicken bowel, but pseudokidney sign is not its classic named finding.",
+"Appendicitis is characterized by a blind-ending noncompressible appendix, not the pseudokidney sign."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Which of the following is a complication of abdominal wall hematoma?",
+"options": [
+"Portal hypertension",
+"Pseudocyst formation",
+"Drop in hematocrit",
+"Bowel perforation"
+],
+"answer": 2,
+"explanations": [
+"Portal hypertension is unrelated to abdominal wall hematoma.",
+"Pseudocyst formation is typically associated with pancreatitis, not abdominal wall hematoma.",
+"Abdominal wall hematoma can bleed significantly and cause anemia with a measurable drop in hematocrit.",
+"Bowel perforation is not a typical complication of a rectus sheath or abdominal wall hematoma."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "A hernia located inferior and lateral to the pubic tubercle most likely represents:",
+"options": [
+"Direct inguinal",
+"Indirect inguinal",
+"Femoral",
+"Umbilical"
+],
+"answer": 2,
+"explanations": [
+"Direct inguinal hernias are above the inguinal ligament and medial to the inferior epigastric vessels, not inferior/lateral to the pubic tubercle.",
+"Indirect inguinal hernias are also superior to the inguinal ligament and not classically inferior/lateral to the pubic tubercle.",
+"Femoral hernias occur inferior to the inguinal ligament and typically inferolateral to the pubic tubercle.",
+"Umbilical hernias occur at the umbilicus, not near the pubic tubercle."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Which sonographic feature differentiates a hernia from a lipoma?",
+"options": [
+"Echogenicity",
+"Presence of peristalsis or vascularity",
+"Size",
+"Location"
+],
+"answer": 1,
+"explanations": [
+"Echogenicity can overlap between soft-tissue masses and hernia contents, so it is not the best differentiator.",
+"Demonstration of peristalsis or internal vascularity in moving herniated contents helps distinguish a hernia from a lipoma.",
+"Size alone cannot reliably separate hernias from lipomas.",
+"Location may suggest a hernia, but it is less specific than seeing dynamic bowel or vascularized hernia contents."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "What is the most common location for a rectus sheath hematoma?",
+"options": [
+"Below the arcuate line",
+"Above the arcuate line",
+"Lateral to the rectus abdominis",
+"Umbilical region"
+],
+"answer": 0,
+"explanations": [
+"Rectus sheath hematomas most commonly occur below the arcuate line, where the posterior sheath is deficient and hemorrhage can spread more easily.",
+"Above the arcuate line, the posterior sheath offers more support, making hematoma less common there.",
+"Lateral to the rectus abdominis is not the classic location for a rectus sheath hematoma.",
+"The umbilical region is not the most common site compared with the lower abdomen below the arcuate line."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "The 'target sign' in the bowel wall demonstrates alternating:",
+"options": [
+"Vascular and fibrotic zones",
+"Echogenic and hypoechoic concentric layers",
+"Gas and fluid levels",
+"Intraluminal debris and shadowing"
+],
+"answer": 1,
+"explanations": [
+"The target sign does not represent alternating vascular and fibrotic zones.",
+"The bowel target sign reflects alternating echogenic and hypoechoic concentric bowel-wall layers.",
+"Gas and fluid levels describe luminal contents or obstruction, not the wall-layer target sign.",
+"Intraluminal debris and shadowing do not define the bowel-wall target pattern."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "The most common cause of adult intussusception is:",
+"options": [
+"Viral infection",
+"Meckel’s diverticulum",
+"Neoplasm",
+"Adhesions"
+],
+"answer": 2,
+"explanations": [
+"Viral infection is a common pediatric association, not the most common cause of adult intussusception.",
+"Meckel’s diverticulum is a possible lead point, especially in younger patients, but not the most common adult cause overall.",
+"In adults, intussusception usually has a pathologic lead point, most commonly a neoplasm.",
+"Adhesions commonly cause bowel obstruction, not most adult intussusceptions."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Which artifact is often mistaken for free air in the abdomen?",
+"options": [
+"Side lobe",
+"Reverberation from bowel gas",
+"Mirror image artifact",
+"Edge shadowing"
+],
+"answer": 1,
+"explanations": [
+"Side lobe artifact can create spurious echoes but is not the common mimic of free intraperitoneal air in bowel imaging.",
+"Reverberation from bowel gas commonly mimics free air because both produce echogenic lines with dirty shadowing or ring-down artifacts.",
+"Mirror image artifact duplicates structures across strong reflectors and is not the usual mimic of free abdominal air.",
+"Edge shadowing occurs at curved boundaries and does not typically simulate free intraperitoneal air."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "The most common sonographic appearance of abdominal wall endometriosis is:",
+"options": [
+"Anechoic cyst",
+"Hyperechoic mass",
+"Heterogeneous hypoechoic mass with peripheral flow",
+"Purely calcified lesion"
+],
+"answer": 2,
+"explanations": [
+"Abdominal wall endometriosis is usually solid rather than a simple anechoic cyst.",
+"It is not most commonly a uniformly hyperechoic mass.",
+"Abdominal wall endometriosis commonly appears as a heterogeneous hypoechoic mass, often with peripheral or internal vascularity and cyclical pain.",
+"A purely calcified lesion is not the usual sonographic appearance of abdominal wall endometriosis."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "Which vessel is used as a landmark to differentiate direct from indirect hernias?",
+"options": [
+"External iliac artery",
+"Inferior epigastric vessels",
+"Femoral vein",
+"Internal pudendal artery"
+],
+"answer": 1,
+"explanations": [
+"The external iliac artery is not the primary landmark used to distinguish direct from indirect inguinal hernias.",
+"The inferior epigastric vessels are the key sonographic landmark: direct hernias are medial, indirect hernias lateral.",
+"The femoral vein helps assess femoral hernias but not direct versus indirect inguinal hernias.",
+"The internal pudendal artery is not used for this distinction in routine hernia sonography."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "The bowel wall is considered thickened if it exceeds:",
+"options": [
+"3 mm",
+"5 mm",
+"7 mm",
+"10 mm"
+],
+"answer": 0,
+"explanations": [
+"Bowel wall is generally considered thickened when it exceeds about 3 mm in a normally distended bowel segment.",
+"Five millimeters is too high as the general threshold and may miss abnormal mural thickening.",
+"Seven millimeters is well above the usual cutoff for abnormal bowel-wall thickening.",
+"Ten millimeters represents marked thickening, not the standard threshold for calling the wall abnormal."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "The most common cause of appendiceal mass or phlegmon on ultrasound is:",
+"options": [
+"Chronic appendicitis",
+"Appendiceal carcinoma",
+"Perforated appendicitis",
+"Mucinous cystadenoma"
+],
+"answer": 2,
+"explanations": [
+"Chronic appendicitis is not the usual cause of an appendiceal mass or phlegmon.",
+"Appendiceal carcinoma can form a mass, but it is not the most common cause of an appendiceal phlegmon on ultrasound.",
+"Appendiceal mass or phlegmon most commonly results from perforated appendicitis with surrounding inflammatory reaction.",
+"Mucinous cystadenoma can enlarge the appendix but is not the common cause of inflammatory phlegmon."
+]
+},
+{
+"section": "GI Tract and Abdominal Wall",
+"q": "What is the most specific sign of ischemic bowel on Doppler ultrasound?",
+"options": [
+"Increased wall thickness",
+"Absence of color flow",
+"Increased mural flow",
+"Pneumatosis intestinalis"
+],
+"answer": 1,
+"explanations": [
+"Increased wall thickness is nonspecific and occurs in many inflammatory and obstructive bowel conditions.",
+"Absent mural color Doppler flow is the most specific Doppler sign of ischemic bowel, reflecting loss of perfusion.",
+"Increased mural flow suggests hyperemia and inflammation rather than ischemia.",
+"Pneumatosis intestinalis is a serious sign of advanced ischemia, but it is not specifically a Doppler finding."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "Which vessel is most commonly visualized posterior to the pancreas on ultrasound?",
+"options": [
+"Splenic vein",
+"Superior mesenteric artery",
+"Portal vein",
+"Inferior mesenteric vein"
+],
+"answer": 0,
+"explanations": [
+"The splenic vein commonly courses along the posterior-superior border of the pancreas and is the vessel most often seen posterior to the pancreatic body on ultrasound.",
+"Wrong: the SMA lies posterior to the pancreas but is deeper and less consistently the key posterior landmark than the splenic vein.",
+"Wrong: the portal vein is posterior to the neck of the pancreas, not most commonly the vessel seen posterior to the pancreas overall.",
+"Wrong: the inferior mesenteric vein is small, variable, and not commonly the principal vessel visualized posterior to the pancreas."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The 'Mickey Mouse sign' on transverse ultrasound of the porta hepatis represents:",
+"options": [
+"Hepatic artery, portal vein, and bile duct",
+"Portal vein, hepatic veins, and IVC",
+"SMA, SMV, and splenic vein",
+"Aorta, IVC, and renal veins"
+],
+"answer": 0,
+"explanations": [
+"The Mickey Mouse sign at the porta hepatis is formed by the portal vein posteriorly with the common bile duct and hepatic artery anteriorly.",
+"Wrong: hepatic veins and the IVC are superior/posterior hepatic venous structures, not the classic transverse porta hepatis triad.",
+"Wrong: SMA, SMV, and splenic vein are mesenteric/pancreatic landmarks, not the porta hepatis Mickey Mouse sign.",
+"Wrong: the aorta, IVC, and renal veins are retroperitoneal vessels and do not create the porta hepatis Mickey Mouse appearance."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The left renal vein passes:",
+"options": [
+"Posterior to the aorta",
+"Between the SMA and aorta",
+"Anterior to the SMA",
+"Between the celiac trunk and aorta"
+],
+"answer": 1,
+"explanations": [
+"Wrong: a retroaortic left renal vein is an anatomic variant, not the usual course.",
+"Normally the left renal vein crosses anterior to the aorta and posterior to the SMA, meaning it passes between the SMA and aorta.",
+"Wrong: the vein is anterior to the aorta, not simply anterior to the SMA as an isolated relationship.",
+"Wrong: the celiac trunk is superior to the usual left renal vein crossing and is not part of the normal relationship."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The 'seagull sign' in ultrasound indicates:",
+"options": [
+"Bifurcation of the celiac trunk into hepatic and splenic arteries",
+"Branching of the portal vein",
+"SMA and SMV relationship",
+"IVC confluence"
+],
+"answer": 0,
+"explanations": [
+"The seagull sign classically describes the celiac axis bifurcating into the common hepatic and splenic arteries on transverse imaging.",
+"Wrong: portal vein branching forms a different hilar branching pattern, not the classic celiac seagull sign.",
+"Wrong: SMA and SMV relationship is typically described by right-left orientation, not a seagull sign.",
+"Wrong: IVC confluences do not create the standard abdominal vascular seagull sign."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The superior mesenteric vein is typically located:",
+"options": [
+"To the left of the SMA",
+"To the right of the SMA",
+"Posterior to the SMA",
+"Anterior to the aorta"
+],
+"answer": 1,
+"explanations": [
+"Wrong: the SMV is normally not left of the SMA; left-sided position raises concern for malrotation.",
+"The SMV normally lies to the right of the SMA and this relationship is routinely checked in transverse imaging.",
+"Wrong: the SMV is not typically posterior to the SMA; they are usually side-by-side with SMV on the right.",
+"Wrong: although both are anterior to the aorta, this does not define the typical positional relationship asked."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The hepatic veins drain directly into:",
+"options": [
+"Portal vein",
+"IVC",
+"Right atrium",
+"Hepatic artery"
+],
+"answer": 1,
+"explanations": [
+"Wrong: hepatic veins do not drain into the portal vein; portal flow enters the liver while hepatic veins exit it.",
+"The right, middle, and left hepatic veins drain directly into the inferior vena cava.",
+"Wrong: blood reaches the right atrium after passing through the IVC, so this is not the direct drainage site.",
+"Wrong: the hepatic artery supplies the liver and is not a venous drainage structure."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The splenic vein joins the SMV to form the:",
+"options": [
+"IVC",
+"Hepatic vein",
+"Portal vein",
+"Left renal vein"
+],
+"answer": 2,
+"explanations": [
+"Wrong: the IVC is formed by the common iliac veins, not by the splenic vein and SMV.",
+"Wrong: hepatic veins drain the liver into the IVC and are unrelated to this confluence.",
+"The splenic vein joins the superior mesenteric vein posterior to the pancreas to form the main portal vein.",
+"Wrong: the left renal vein drains the left kidney and does not arise from mesenteric-splenic venous confluence."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "A high-resistance Doppler waveform in the hepatic artery suggests:",
+"options": [
+"Cirrhosis",
+"Portal hypertension",
+"Transplant rejection",
+"Hepatic artery thrombosis"
+],
+"answer": 2,
+"explanations": [
+"Wrong: cirrhosis mainly affects portal hemodynamics; a high-resistance hepatic arterial waveform is not the classic isolated finding.",
+"Wrong: portal hypertension may alter splanchnic flow, but marked high resistance in the hepatic artery more strongly suggests graft dysfunction or rejection.",
+"Increased hepatic arterial resistance is a classic Doppler concern for transplant rejection or other severe graft pathology.",
+"Wrong: hepatic artery thrombosis usually causes absent arterial flow rather than just a high-resistance waveform."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The normal flow direction in the portal vein is:",
+"options": [
+"Hepatofugal",
+"Hepatopetal",
+"Bidirectional",
+"Reversed in systole"
+],
+"answer": 1,
+"explanations": [
+"Wrong: hepatofugal means flow away from the liver and is abnormal in the main portal vein.",
+"Normal portal venous flow is hepatopetal, meaning toward the liver.",
+"Wrong: portal vein flow is normally monophasic and not bidirectional.",
+"Wrong: systolic reversal is not a normal portal venous flow pattern."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "Which vessel typically courses posterior to the SMA?",
+"options": [
+"Left renal vein",
+"Splenic vein",
+"Portal vein",
+"IVC"
+],
+"answer": 0,
+"explanations": [
+"The left renal vein passes posterior to the SMA and anterior to the aorta in its normal course.",
+"Wrong: the splenic vein lies posterior to the pancreas, not specifically posterior to the SMA.",
+"Wrong: the portal vein forms posterior to the pancreas and does not course posterior to the SMA.",
+"Wrong: the IVC lies right of the aorta and is not the vessel classically described as posterior to the SMA."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The celiac trunk normally branches into all except:",
+"options": [
+"Left gastric artery",
+"Splenic artery",
+"Common hepatic artery",
+"Superior mesenteric artery"
+],
+"answer": 3,
+"explanations": [
+"Wrong: the left gastric artery is one of the normal three branches of the celiac trunk.",
+"Wrong: the splenic artery is a major normal branch of the celiac trunk.",
+"Wrong: the common hepatic artery normally arises from the celiac trunk.",
+"The superior mesenteric artery arises separately from the anterior aorta just inferior to the celiac trunk."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The 'nutcracker phenomenon' involves compression of the:",
+"options": [
+"Left renal vein between SMA and aorta",
+"Portal vein between pancreas and IVC",
+"Hepatic artery between ligamentum teres and portal vein",
+"SMA between pancreas and duodenum"
+],
+"answer": 0,
+"explanations": [
+"Nutcracker phenomenon is compression of the left renal vein between the SMA and aorta.",
+"Wrong: portal vein compression between pancreas and IVC is not the nutcracker phenomenon.",
+"Wrong: this is not a recognized vascular compression syndrome definition.",
+"Wrong: SMA syndrome involves duodenal compression, not compression of the SMA itself."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "A pulsatile portal vein waveform most commonly indicates:",
+"options": [
+"Portal hypertension",
+"Congestive heart failure",
+"Cirrhosis",
+"Portal vein thrombosis"
+],
+"answer": 1,
+"explanations": [
+"Wrong: portal hypertension may change flow direction or velocity, but pulsatility is most classically linked to transmitted cardiac effects.",
+"A pulsatile portal vein waveform most commonly reflects elevated right heart pressures or congestive heart failure.",
+"Wrong: cirrhosis more often dampens phasicity rather than causing marked portal pulsatility.",
+"Wrong: portal vein thrombosis usually causes absent flow or collateralization, not a pulsatile patent waveform."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The coronary vein drains into the:",
+"options": [
+"IVC",
+"Left portal vein",
+"Hepatic vein",
+"Splenic vein"
+],
+"answer": 3,
+"explanations": [
+"Wrong: the coronary vein does not drain directly into the IVC.",
+"Wrong: it may communicate with portal branches, but its usual drainage is not directly into the left portal vein.",
+"Wrong: hepatic veins drain liver parenchyma to the IVC and do not receive the coronary vein.",
+"The coronary vein, also called the left gastric vein, most commonly drains into the splenic vein or portal venous confluence."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The inferior mesenteric vein most commonly joins the:",
+"options": [
+"Splenic vein",
+"SMV",
+"Portal vein directly",
+"Left renal vein"
+],
+"answer": 0,
+"explanations": [
+"The inferior mesenteric vein most commonly drains into the splenic vein, though variants exist.",
+"Wrong: direct drainage into the SMV occurs but is less common than drainage into the splenic vein.",
+"Wrong: direct drainage into the portal vein can occur but is not the most common pattern.",
+"Wrong: the left renal vein is systemic venous drainage and is unrelated to typical IMV drainage."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The vessel seen anterior to the left renal artery and posterior to the SMA is:",
+"options": [
+"Left renal vein",
+"Splenic vein",
+"IVC",
+"Portal vein"
+],
+"answer": 0,
+"explanations": [
+"The left renal vein is seen anterior to the left renal artery and posterior to the SMA as it crosses to the IVC.",
+"Wrong: the splenic vein courses posterior to the pancreas, not between the SMA and left renal artery.",
+"Wrong: the IVC lies right of midline and does not occupy this specific anatomic relationship.",
+"Wrong: the portal vein is posterior to the pancreas and not positioned between the SMA and left renal artery."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The resistive index (RI) of the normal hepatic artery is approximately:",
+"options": [
+"0.2–0.4",
+"0.55–0.7",
+"0.8–0.9",
+">1.0"
+],
+"answer": 1,
+"explanations": [
+"Wrong: this RI is too low for a normal hepatic artery and suggests unusually low resistance.",
+"The normal hepatic artery RI is approximately 0.55 to 0.7 on Doppler evaluation.",
+"Wrong: an RI of 0.8 to 0.9 is abnormally high and suggests increased resistance.",
+"Wrong: RI greater than 1.0 implies absent or reversed diastolic flow and is abnormal."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "In Doppler ultrasound, a tardus-parvus waveform distal to a stenosis indicates:",
+"options": [
+"Normal resistance",
+"Increased downstream resistance",
+"Proximal arterial stenosis",
+"Distal occlusion"
+],
+"answer": 2,
+"explanations": [
+"Wrong: tardus-parvus is not a normal resistance pattern; it is delayed and dampened.",
+"Wrong: increased downstream resistance produces different changes, not the classic tardus-parvus pattern.",
+"A tardus-parvus waveform distal to a lesion indicates a hemodynamically significant proximal arterial stenosis.",
+"Wrong: distal occlusion does not typically create the classic post-stenotic tardus-parvus pattern."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The 'banana peel' sign represents visualization of:",
+"options": [
+"Renal arteries in longitudinal plane",
+"SMA and SMV",
+"Portal vein bifurcation",
+"Splenic artery tortuosity"
+],
+"answer": 0,
+"explanations": [
+"The banana peel sign refers to longitudinal visualization of the renal arteries curving from the aorta toward the kidneys.",
+"Wrong: SMA and SMV relationship is assessed on transverse imaging and is not called the banana peel sign.",
+"Wrong: portal vein bifurcation produces branching hilar anatomy, not the banana peel sign.",
+"Wrong: splenic artery tortuosity may be seen near the pancreas but is not this named sign."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "Which vessel serves as a landmark for the pancreas neck?",
+"options": [
+"IVC",
+"SMA",
+"SMV",
+"Left renal vein"
+],
+"answer": 2,
+"explanations": [
+"Wrong: the IVC is posterior to the liver and pancreas region but is not the primary landmark for the pancreatic neck.",
+"Wrong: the SMA is posterior to the pancreas but the pancreatic neck is more specifically related to the SMV-portal confluence.",
+"The SMV is a key landmark for the neck of the pancreas; the neck lies just anterior to the SMV/portal confluence.",
+"Wrong: the left renal vein is more inferior/posterior and is not the classic neck landmark."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The spectral Doppler waveform of the IVC is normally:",
+"options": [
+"Triphasic",
+"Continuous",
+"Pulsatile with cardiac influence",
+"Monophasic"
+],
+"answer": 2,
+"explanations": [
+"Wrong: triphasic is more classically used to describe hepatic venous waveform, not the IVC as the best answer here.",
+"Wrong: continuous flow is more typical of portal or peripheral venous patterns, not the normal IVC near the heart.",
+"The IVC normally shows a pulsatile waveform influenced by cardiac and respiratory variation.",
+"Wrong: a monophasic IVC waveform would be abnormal or overly simplified for normal central venous flow."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The celiac artery lies:",
+"options": [
+"Superior to SMA and inferior to diaphragm",
+"Inferior to SMA",
+"Posterior to aorta",
+"At same level as renal arteries"
+],
+"answer": 0,
+"explanations": [
+"The celiac artery arises from the anterior aorta just below the diaphragm and superior to the SMA.",
+"Wrong: the celiac trunk is not inferior to the SMA; it arises above it.",
+"Wrong: the celiac artery originates anterior to the aorta, not posterior.",
+"Wrong: the renal arteries arise lower than the celiac trunk, so they are not at the same level."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "Portal vein diameter exceeding 13 mm usually indicates:",
+"options": [
+"Cirrhosis",
+"Portal hypertension",
+"Thrombosis",
+"Hepatic congestion"
+],
+"answer": 1,
+"explanations": [
+"Wrong: cirrhosis can cause portal hypertension, but enlarged portal vein diameter specifically points to portal hypertension rather than cirrhosis alone.",
+"A portal vein diameter greater than about 13 mm is a common sonographic indicator of portal hypertension.",
+"Wrong: thrombosis may enlarge the vein, but diameter >13 mm is classically used as a portal hypertension criterion.",
+"Wrong: hepatic congestion primarily affects hepatic veins and IVC; portal vein enlargement is less specific for that process."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "A reversed flow in the left portal vein branch indicates:",
+"options": [
+"Cavernous transformation",
+"Intrahepatic shunting",
+"Recanalized umbilical vein",
+"Budd-Chiari syndrome"
+],
+"answer": 2,
+"explanations": [
+"Wrong: cavernous transformation reflects chronic portal vein thrombosis with collateral channels, not specifically isolated reversed left portal branch flow.",
+"Wrong: intrahepatic shunting can alter flow patterns, but reversed left portal branch flow classically accompanies paraumbilical collateralization.",
+"Reversed flow in the left portal vein branch commonly indicates a recanalized umbilical vein in portal hypertension.",
+"Wrong: Budd-Chiari syndrome involves hepatic venous outflow obstruction, not the classic cause of isolated reversed left portal branch flow."
+]
+},
+{
+"section": "Abdominal Vasculature",
+"q": "The vessel that can mimic the pancreatic duct on transverse imaging is:",
+"options": [
+"Splenic vein",
+"SMA",
+"SMV",
+"Celiac trunk"
+],
+"answer": 0,
+"explanations": [
+"The splenic vein can appear as a tubular anechoic structure posterior to the pancreas and may mimic the pancreatic duct on transverse scans.",
+"Wrong: the SMA is round and pulsatile, not a ductlike tubular structure commonly confused with the pancreatic duct.",
+"Wrong: the SMV is vascular and usually right of the SMA, not a typical mimic of the pancreatic duct.",
+"Wrong: the celiac trunk is a short anterior aortic branch and does not mimic the pancreatic duct on transverse pancreatic imaging."
+]
+}
+]

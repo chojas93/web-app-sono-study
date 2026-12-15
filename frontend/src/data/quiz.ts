@@ -2,7 +2,7 @@ import captionGroups from "./captionGroups.json";
 import { topics } from "./index";
 import labelQuiz from "./labelQuiz.json";
 import { media } from "./media";
-import { midtermQuestions } from "./midterm";
+import { type ExamId, exams } from "./midterm";
 import type { SlideKey } from "./slides";
 import type { Question } from "./types";
 
@@ -83,7 +83,7 @@ export function labelQuestions(topicIds: string[]): Question[] {
 export const labelQuizCount = (t: string) => diagrams.filter((d) => d.topic === t).reduce((n, d) => n + d.labels.length, 0);
 
 export type QuizMode = "mixed" | "image" | "book" | "weak" | "midterm" | "label";
-export type QuizConfig = { topicIds: string[]; count: number; mode: QuizMode; missed?: Record<string, boolean> };
+export type QuizConfig = { topicIds: string[]; count: number; mode: QuizMode; missed?: Record<string, boolean>; exam?: ExamId };
 
 function writtenPool(topicIds: string[]) {
   return topics.filter((t) => topicIds.includes(t.id)).flatMap((t) => t.quiz);
@@ -94,18 +94,18 @@ export function weakQuestions(topicIds: string[], missed: Record<string, boolean
   return [...writtenPool(topicIds), ...imageQuestions(topicIds)].filter((q) => missed[q.id]);
 }
 
-// Midterm questions answered wrong before (kept separate from chapter weak spots).
-export const midtermMissed = (missed: Record<string, boolean>) => midtermQuestions.filter((q) => missed[q.id]);
+// Midterm / final review questions answered wrong before (kept separate from chapter weak spots).
+export const examMissed = (exam: ExamId, missed: Record<string, boolean>) => exams[exam].questions.filter((q) => missed[q.id]);
 
 export function missedCount(topicIds: string[], missed: Record<string, boolean>) {
   return weakQuestions(topicIds, missed).length;
 }
 
-export function buildQuiz({ topicIds, count, mode, missed }: QuizConfig): Question[] {
+export function buildQuiz({ topicIds, count, mode, missed, exam = "midterm" }: QuizConfig): Question[] {
   if (mode === "midterm") {
     const key = topicIds[0];
-    if (key === "missed") return shuffle(midtermMissed(missed ?? {}));
-    return midtermQuestions.filter((q) => key === "all" || q.section === key);
+    if (key === "missed") return shuffle(examMissed(exam, missed ?? {}));
+    return exams[exam].questions.filter((q) => key === "all" || q.section === key);
   }
   if (mode === "book") return writtenPool(topicIds).filter((q) => q.source === "textbook");
   if (mode === "label") return shuffle(labelQuestions(topicIds)).slice(0, count);

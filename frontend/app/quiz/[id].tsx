@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SlideViewer } from "@/src/components/slides";
 import { Button, Ionicons, PressableScale, ProgressBar, StackHeader } from "@/src/components/ui";
 import { getTopic } from "@/src/data";
+import { exams, isExamId } from "@/src/data/midterm";
 import { buildQuiz, QuizMode, shuffle } from "@/src/data/quiz";
 import { slides } from "@/src/data/slides";
 import type { Question } from "@/src/data/types";
@@ -35,17 +36,19 @@ export default function QuizScreen() {
   const { id, topics: tp, count: cp, mode: mp } = useLocalSearchParams<{ id: string; topics?: string; count?: string; mode?: string }>();
   const topic = getTopic(id);
   const isMock = id === "mock" || id === "weak";
-  const isMidterm = id === "midterm";
+  const isMidterm = isExamId(id); // midterm or final review exam
+  const exam = isMidterm ? id : undefined;
   const config = useMemo(
     () => ({
       topicIds: isMidterm ? [tp ?? "all"] : isMock ? (tp ?? "").split(",").filter(Boolean) : [id],
       count: Number(cp) || 20,
+      exam,
       mode: (isMidterm ? "midterm" : mp === "image" || mp === "book" || mp === "weak" || mp === "label" ? mp : "mixed") as QuizMode,
     }),
-    [isMock, isMidterm, tp, id, cp, mp],
+    [isMock, isMidterm, exam, tp, id, cp, mp],
   );
-  const recordId = isMidterm ? (config.topicIds[0] === "all" ? "midterm" : `midterm:${config.topicIds[0]}`) : config.mode === "weak" ? "weak" : isMock ? `mock:${config.count}` : config.mode === "image" ? `${id}:image` : config.mode === "label" ? `${id}:label` : config.mode === "book" ? `${id}:book` : id;
-  const title = isMidterm ? "Midterm Quiz 1" : config.mode === "weak" ? "Weak spot review" : isMock ? "Mock exam" : config.mode === "image" ? "Image quiz" : config.mode === "label" ? "Label the diagram" : config.mode === "book" ? "Textbook review" : "Quiz";
+  const recordId = isMidterm ? (config.topicIds[0] === "all" ? id : `${id}:${config.topicIds[0]}`) : config.mode === "weak" ? "weak" : isMock ? `mock:${config.count}` : config.mode === "image" ? `${id}:image` : config.mode === "label" ? `${id}:label` : config.mode === "book" ? `${id}:book` : id;
+  const title = exam ? exams[exam].title : config.mode === "weak" ? "Weak spot review" : isMock ? "Mock exam" : config.mode === "image" ? "Image quiz" : config.mode === "label" ? "Label the diagram" : config.mode === "book" ? "Textbook review" : "Quiz";
   const subtitle = isMidterm
     ? config.topicIds[0] === "all" ? "Personal review · all sections" : config.topicIds[0] === "missed" ? "Missed questions review" : `Personal review · ${config.topicIds[0]}`
     : isMock && config.topicIds.length !== 1 ? `${config.topicIds.length} chapters` : (topic?.title ?? getTopic(config.topicIds[0])?.title ?? "");
@@ -117,7 +120,7 @@ export default function QuizScreen() {
     return (
       <View style={styles.root} testID="quiz-empty">
         <StackHeader title={title} subtitle={subtitle} />
-        <Text style={[styles.explain, { padding: spacing.xl, textAlign: "center" }]}>{isMidterm && config.topicIds[0] === "missed" ? "No missed midterm questions — nice work! Any midterm question you get wrong will show up here." : config.mode === "weak" ? "No missed questions — great job! Answer quizzes and any wrong answers will show up here." : "No questions available for this selection yet."}</Text>
+        <Text style={[styles.explain, { padding: spacing.xl, textAlign: "center" }]}>{isMidterm && config.topicIds[0] === "missed" ? `No missed ${id} questions — nice work! Any ${id} question you get wrong will show up here.` : config.mode === "weak" ? "No missed questions — great job! Answer quizzes and any wrong answers will show up here." : "No questions available for this selection yet."}</Text>
       </View>
     );
   const accent = topic ? colors[topic.colorKey] : colors.brandPrimary;

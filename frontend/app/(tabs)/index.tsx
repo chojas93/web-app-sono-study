@@ -93,6 +93,14 @@ export default function Home() {
           </View>
           <Ionicons name="chevron-forward" size={22} color={colors.muted} />
         </PressableScale>
+        <PressableScale testID="open-final-button" onPress={() => router.push("/final")} style={styles.weak}>
+          <Ionicons name="ribbon" size={24} color={colors.brandPrimary} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.weakTitle}>Final Exam Review</Text>
+            <Text style={styles.weakSub}>Face and neck, GI tract and abdominal vasculature, with why each answer is right or wrong</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={22} color={colors.muted} />
+        </PressableScale>
         <PressableScale testID="home-open-sketches-button" onPress={() => router.push("/sketches")} style={styles.weak}>
           <Ionicons name="brush" size={24} color={colors.brandPrimary} />
           <View style={{ flex: 1 }}>
