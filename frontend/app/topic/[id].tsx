@@ -13,6 +13,7 @@ import { hasNarration, useReadAloud } from "@/src/hooks/read-aloud";
 import { SectionSketches } from "@/src/components/section-sketches";
 import { SectionNotes } from "@/src/components/section-notes";
 import { InkPad } from "@/src/components/ink-pad";
+import { cheatsheets } from "@/src/data/cheatsheets";
 import { PadToggles } from "@/src/components/pad-toggles";
 import { useMyNotes } from "@/src/store/my-notes";
 import { imageQuizCount, labelQuizCount, missedCount } from "@/src/data/quiz";
@@ -145,6 +146,16 @@ export default function TopicScreen() {
             <Text style={styles.progressLabel} testID="topic-missed-count">{nMissed ? `${nMissed} missed to retry` : "No missed questions"}</Text>
           </PressableScale>
         </View>
+        {cheatsheets[topic.id] ? (
+          <PressableScale testID="open-cheatsheet-button" onPress={() => router.push(`/cheatsheet/${topic.id}`)} style={[styles.imageQuizBtn, { borderColor: accent }]}>
+            <Ionicons name="reader" size={22} color={accent} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.extraTitle}>Pathology cheat sheet</Text>
+              <Text style={styles.progressLabel}>{cheatsheets[topic.id].length} pathologies at a glance</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={colors.muted} />
+          </PressableScale>
+        ) : null}
         {nImageQ > 0 ? (
           <PressableScale testID="open-image-quiz-button" onPress={() => router.push(`/quiz/${topic.id}?mode=image&count=${nImageQ}`)} style={[styles.imageQuizBtn, { borderColor: accent }]}>
             <Ionicons name="images" size={22} color={accent} />

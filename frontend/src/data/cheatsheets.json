@@ -1,0 +1,291 @@
+{
+ "male": [
+  {
+   "group": "Scrotum & testes",
+   "name": "Cryptorchidism",
+   "findings": "Testis outside scrotum, usually inguinal canal; hypoechoic compared with normal testis",
+   "clue": "Nonpalpable one or both testes; infancy",
+   "pearl": "Infertility and malignancy risk increased"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Testicular torsion",
+   "findings": "Enlarged heterogeneous hypoechoic testis; no or decreased flow; reactive hydrocele; thick scrotal wall",
+   "clue": "Sudden severe pain, nausea, high-riding horizontal testis, age 12-18",
+   "pearl": "True surgical emergency; salvage best within 6 hours"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Torsion of appendix testis",
+   "findings": "Normal testicular flow; small avascular mass near superior pole; reactive hydrocele",
+   "clue": "Prepubertal boy, focal superior pole pain, blue-dot sign",
+   "pearl": "Most common acute scrotal pain in prepubertal boys"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Hydrocele",
+   "findings": "Simple fluid, usually anterior to testis; posterior testis displacement; wall thickening",
+   "clue": "Painless scrotal swelling; transilluminates",
+   "pearl": "Reactive with infection, torsion, trauma, tumors"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Spermatocele",
+   "findings": "Round anechoic mass with enhancement in epididymal head; possible layering debris",
+   "clue": "Usually painless palpable mass if large",
+   "pearl": "Most common scrotal mass"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Epididymal cyst",
+   "findings": "Anechoic cyst with enhancement anywhere along epididymis",
+   "clue": "Usually painless extratesticular cyst",
+   "pearl": "Looks like spermatocele but location varies"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Tunica albuginea cyst",
+   "findings": "Peripheral extratesticular cyst along tunica albuginea",
+   "clue": "Usually benign cystic lesion",
+   "pearl": "Along testicular periphery"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Varicocele",
+   "findings": "Multiple anechoic tubular veins outside testis; enlarge and fill with Valsalva; over 2 mm",
+   "clue": "Palpable mass, infertility, usually painless",
+   "pearl": "Usually left-sided; right-sided suggests secondary cause"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Epididymitis",
+   "findings": "Enlarged hypoechoic or heterogeneous hyperemic epididymis; reactive hydrocele; thick scrotal wall",
+   "clue": "Adult acute pain, fever, dysuria, discharge, leukocytosis",
+   "pearl": "Most common acute testicular pain in adults"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Orchitis",
+   "findings": "Hypoechoic testis with increased intratesticular vascularity; low-resistance waveform",
+   "clue": "Usually with epididymitis",
+   "pearl": "Inflammation of the testis"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Epididymo-orchitis",
+   "findings": "Hyperemic enlarged epididymis with increased testicular flow; reactive hydrocele; wall thickening",
+   "clue": "Acute pain, fever, dysuria, discharge, leukocytosis",
+   "pearl": "Ascending infection through vas deferens"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Chronic epididymitis",
+   "findings": "Enlarged hyperechoic epididymis with calcifications",
+   "clue": "Chronic scrotal infection history",
+   "pearl": "Chronic form differs from acute hyperemia"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Testicular abscess",
+   "findings": "Complex intratesticular mass; no central flow; hyperemic rim",
+   "clue": "Painful swollen scrotum, fever, leukocytosis",
+   "pearl": "Usually complication of untreated epididymo-orchitis"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Pyocele",
+   "findings": "Complex scrotal fluid with septations or loculations; scrotal wall thickening",
+   "clue": "Persistent infection or ruptured testicular abscess",
+   "pearl": "Complex hydrocele containing pus"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Intratesticular cysts",
+   "findings": "Multiple small cysts along mediastinum testis",
+   "clue": "Usually not palpable; clinically insignificant",
+   "pearl": "Often tubular ectasia of rete testis"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Epidermoid cyst",
+   "findings": "Avascular intratesticular mass with whorled onion-skin appearance",
+   "clue": "Intratesticular cystic lesion",
+   "pearl": "Recognize to avoid solid mass confusion"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Testicular microlithiasis",
+   "findings": "Multiple echogenic foci in testis without acoustic shadowing",
+   "clue": "Associated with infertility, cryptorchidism, Klinefelter syndrome",
+   "pearl": "Cancer risk higher with contralateral intratesticular tumor"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Klinefelter syndrome",
+   "findings": "Small testicles; may have testicular microlithiasis",
+   "clue": "Infertility, gynecomastia, long legs",
+   "pearl": "Extra X chromosome"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Adrenal rests",
+   "findings": "Bilateral round hypoechoic intratesticular masses near mediastinum testis",
+   "clue": "Congenital adrenal hyperplasia, Cushing syndrome, increased ACTH",
+   "pearl": "Bilateral mediastinal pattern helps distinguish"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Scrotal trauma with testicular fracture",
+   "findings": "Indistinct testicular margins; hematoma in or around testis; fracture line rarely seen",
+   "clue": "Acute scrotal pain after trauma; low hematocrit possible",
+   "pearl": "Fracture line rarely visualized"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Hematocele",
+   "findings": "Complex scrotal fluid with septations or loculations; scrotal wall thickening",
+   "clue": "Trauma, recent surgery, or torsion history",
+   "pearl": "Blood within the scrotum"
+  },
+  {
+   "group": "Scrotum & testes",
+   "name": "Inguinal hernia",
+   "findings": "Heterogeneous scrotal mass; peristalsis suggests bowel; may contain air and fluid",
+   "clue": "Intermittent or persistent scrotal swelling, abdominal pain",
+   "pearl": "Strangulation can cut off bowel blood supply"
+  },
+  {
+   "group": "Testicular tumors",
+   "name": "Seminoma",
+   "findings": "Solid hypoechoic intratesticular mass; large lesions may be heterogeneous",
+   "clue": "Age 30-50, painless scrotal mass, hard testis, possible elevated hCG",
+   "pearl": "Most common malignant testicular neoplasm"
+  },
+  {
+   "group": "Testicular tumors",
+   "name": "Choriocarcinoma",
+   "findings": "Heterogeneous mass with hemorrhage, necrosis, and calcifications",
+   "clue": "Palpable tumor; elevated hCG",
+   "pearl": "Nonseminomatous germ cell tumor"
+  },
+  {
+   "group": "Testicular tumors",
+   "name": "Embryonal cell carcinoma",
+   "findings": "Heterogeneous mass with cystic components",
+   "clue": "Palpable tumor; elevated AFP and hCG",
+   "pearl": "Nonseminomatous germ cell tumor"
+  },
+  {
+   "group": "Testicular tumors",
+   "name": "Yolk sac tumor",
+   "findings": "Heterogeneous mass with hemorrhage and calcifications",
+   "clue": "Palpable tumor; elevated AFP only",
+   "pearl": "AFP exclusively elevated"
+  },
+  {
+   "group": "Testicular tumors",
+   "name": "Teratoma",
+   "findings": "Heterogeneous mass with calcifications; may contain hair and teeth",
+   "clue": "Palpable tumor; AFP and hCG if malignant",
+   "pearl": "Benign with malignant potential"
+  },
+  {
+   "group": "Testicular tumors",
+   "name": "Mixed germ cell tumor",
+   "findings": "Testicular tumor containing mixture of malignant tissues",
+   "clue": "Mixed tumor markers may occur",
+   "pearl": "Combination of germ cell elements"
+  },
+  {
+   "group": "Testicular tumors",
+   "name": "Leydig cell tumor",
+   "findings": "Malignant intratesticular tumor",
+   "clue": "Younger boys; increased testosterone",
+   "pearl": "Sex cord-stromal tumor"
+  },
+  {
+   "group": "Testicular tumors",
+   "name": "Sertoli cell tumor",
+   "findings": "Malignant intratesticular tumor",
+   "clue": "Younger boys; gynecomastia from estrogen",
+   "pearl": "Sex cord-stromal tumor"
+  },
+  {
+   "group": "Testicular tumors",
+   "name": "Granulosa cell tumor",
+   "findings": "Malignant intratesticular tumor",
+   "clue": "Younger boys; chromosomal abnormalities",
+   "pearl": "Sex cord-stromal tumor"
+  },
+  {
+   "group": "Testicular tumors",
+   "name": "Lymphoma",
+   "findings": "Focal hypoechoic masses or diffuse testicular involvement",
+   "clue": "Malignant testicular tumor",
+   "pearl": "May be focal or diffuse"
+  },
+  {
+   "group": "Testicular tumors",
+   "name": "Leukemia",
+   "findings": "Focal hypoechoic masses or diffuse testicular involvement",
+   "clue": "Malignant testicular tumor",
+   "pearl": "May be focal or diffuse"
+  },
+  {
+   "group": "Testicular tumors",
+   "name": "Testicular metastases",
+   "findings": "Metastatic testicular tumor",
+   "clue": "Primary melanoma, lung, kidney, or prostate cancer",
+   "pearl": "Melanoma and lung among common primaries"
+  },
+  {
+   "group": "Penis",
+   "name": "Vascular impotence",
+   "findings": "Poor cavernosal arterial increase or persistent diastolic flow during erection",
+   "clue": "Unable to obtain or maintain erection; diabetic neuropathy possible",
+   "pearl": "Venous incompetence if diastolic flow stays high"
+  },
+  {
+   "group": "Penis",
+   "name": "Peyronie disease",
+   "findings": "Thickened tunica albuginea; possible calcifications",
+   "clue": "Painful curvature, painful erections, impotence, palpable plaque",
+   "pearl": "Fibrous plaque causes curvature"
+  },
+  {
+   "group": "Penis",
+   "name": "Penile fracture",
+   "findings": "Irregular hypoechoic or hyperechoic defect at rupture site; variable hemorrhage appearance",
+   "clue": "Popping sound during intercourse; ecchymosis",
+   "pearl": "Assess urethral injury carefully"
+  },
+  {
+   "group": "Prostate & seminal vesicles",
+   "name": "Prostate cancer",
+   "findings": "Variable appearance; usually hypoechoic areas; possible hypervascularity",
+   "clue": "Elevated PSA, enlarged prostate, hematuria, hematospermia, pain",
+   "pearl": "Most common in peripheral zone"
+  },
+  {
+   "group": "Prostate & seminal vesicles",
+   "name": "Benign prostatic hyperplasia",
+   "findings": "Enlarged inner gland; hypoechoic areas, calcifications, heterogeneity, cystic changes",
+   "clue": "Nocturia, frequency, urgency, full bladder feeling, elevated PSA",
+   "pearl": "Most common in transitional zone"
+  },
+  {
+   "group": "Prostate & seminal vesicles",
+   "name": "Prostatitis",
+   "findings": "Enlarged hypoechoic prostate with hyperemia",
+   "clue": "Hemospermia, painful ejaculation, perineal pain, dysuria",
+   "pearl": "Inflamed prostate gland"
+  },
+  {
+   "group": "Prostate & seminal vesicles",
+   "name": "Seminal vesicle cyst",
+   "findings": "Anechoic or complex cystic structure in seminal vesicle region",
+   "clue": "May be asymptomatic; painful ejaculation, infertility, recurrent prostatitis",
+   "pearl": "Associated with Zinner syndrome"
+  }
+ ]
+}

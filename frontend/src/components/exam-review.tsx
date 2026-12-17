@@ -45,6 +45,14 @@ export function ExamReview({ exam }: { exam: ExamId }) {
           </View>
           <Ionicons name="chevron-forward" size={20} color={colors.muted} />
         </PressableScale>
+        <PressableScale testID={`${exam}-flashcards-button`} onPress={() => router.push(`/flashcards/${exam}`)} style={[styles.row, { borderWidth: 1.5, borderColor: colors.brandPrimary }]}>
+          <Ionicons name="albums" size={26} color={colors.brandPrimary} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.rowTitle}>Flashcards</Text>
+            <Text style={styles.rowSub}>All {questions.length} questions as cards · answer and why on the back</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={colors.muted} />
+        </PressableScale>
         {rows.map((r) => {
           const rec = state.quizzes[r.key === "all" ? exam : `${exam}:${r.key}`];
           return (
@@ -55,6 +63,10 @@ export function ExamReview({ exam }: { exam: ExamId }) {
                   {r.count} questions{rec ? ` · Best ${rec.best}/${rec.total}` : ""}
                 </Text>
               </View>
+              <PressableScale testID={`${exam}-cards-${r.key}`} onPress={() => router.push(r.key === "all" ? `/flashcards/${exam}` : `/flashcards/${exam}?section=${encodeURIComponent(r.key)}`)} style={styles.cardsBtn}>
+                <Ionicons name="albums-outline" size={16} color={colors.brandPrimary} />
+                <Text style={[styles.cardsText, { color: colors.brandPrimary }]}>Cards</Text>
+              </PressableScale>
               <Ionicons name="chevron-forward" size={20} color={colors.muted} />
             </PressableScale>
           );
@@ -66,6 +78,8 @@ export function ExamReview({ exam }: { exam: ExamId }) {
 }
 
 const useStyles = makeStyles((c) => ({
+  cardsBtn: { flexDirection: "row", alignItems: "center", gap: 4, minHeight: 40, paddingHorizontal: spacing.md, borderRadius: radius.pill, borderWidth: 1, borderColor: c.brandPrimary },
+  cardsText: { fontFamily: fonts.text, fontSize: 13, fontWeight: "700" },
   root: { flex: 1, backgroundColor: c.surface },
   content: { padding: spacing.lg, gap: spacing.md },
   info: { flexDirection: "row", gap: spacing.md, backgroundColor: c.brandTertiary, borderRadius: radius.lg, padding: spacing.lg },

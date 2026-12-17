@@ -7,8 +7,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button, IconButton, Ionicons, PressableScale, ProgressBar, StackHeader, tap } from "@/src/components/ui";
 import { getTopic } from "@/src/data";
+import { exams, isExamId } from "@/src/data/midterm";
 import { slides } from "@/src/data/slides";
-import type { Flashcard } from "@/src/data/types";
+import type { Flashcard, Topic } from "@/src/data/types";
 import { useProgress } from "@/src/store/progress";
 import { fonts, makeStyles, radius, spacing, useTheme } from "@/src/theme";
 
@@ -18,6 +19,18 @@ const MODES: { key: Mode; label: string }[] = [
   { key: "learning", label: "Still learning" },
   { key: "new", label: "Not seen" },
 ];
+
+// Midterm / final review questions as cards: question on the front, right answer and why on the back.
+function examDeck(exam: "midterm" | "final", section?: string) {
+  const { title, questions } = exams[exam];
+  const qs = questions.filter((q) => !section || q.section === section);
+  return {
+    id: exam,
+    title: section ? `${title} · ${section}` : title,
+    colorKey: "topicOverview",
+    flashcards: qs.map((q) => ({ id: `${q.id}-card`, topicId: exam, front: q.q, back: `${q.options[q.answer]}\n\n${q.explanation}` })),
+  } as Pick<Topic, "id" | "title" | "colorKey" | "flashcards">;
+}
 
 function shuffle<T>(arr: T[]) {
   const a = [...arr];
@@ -29,8 +42,9 @@ function shuffle<T>(arr: T[]) {
 }
 
 export default function FlashcardsScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const topic = getTopic(id);
+  const { id, section } = useLocalSearchParams<{ id: string; section?: string }>();
+  const isExam = isExamId(id);
+  const topic = useMemo(() => (isExamId(id) ? examDeck(id, section) : getTopic(id)), [id, section]);
   const insets = useSafeAreaInsets();
   const styles = useStyles();
   const { colors } = useTheme();
@@ -164,12 +178,14 @@ export default function FlashcardsScreen() {
             </Animated.View>
           </Pressable>
           <View style={styles.controls}>
-            <IconButton
-              testID="flashcard-bookmark-button"
-              name={saved ? "bookmark" : "bookmark-outline"}
-              color={saved ? colors.brandPrimary : colors.onSurface}
-              onPress={() => toggleBookmark("card", card.id, topic.id)}
-            />
+            {isExam ? null : (
+              <IconButton
+                testID="flashcard-bookmark-button"
+                name={saved ? "bookmark" : "bookmark-outline"}
+                color={saved ? colors.brandPrimary : colors.onSurface}
+                onPress={() => toggleBookmark("card", card.id, topic.id)}
+              />
+            )}
             <Button testID="flashcard-learning-button" label="Still learning" variant="warning" onPress={() => mark("learning")} style={{ flex: 1, paddingHorizontal: spacing.md }} />
             <Button testID="flashcard-known-button" label="Know it" icon="checkmark" variant="success" onPress={() => mark("known")} style={{ flex: 1, paddingHorizontal: spacing.md }} />
           </View>
