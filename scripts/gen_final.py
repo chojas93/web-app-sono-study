@@ -6,7 +6,10 @@ from dotenv import load_dotenv
 from emergentintegrations.llm.chat import LlmChat, UserMessage, TextDelta, StreamDone
 load_dotenv('/app/backend/.env')
 
-FILES = [('neck', 'Face and Neck'), ('gi', 'GI Tract and Abdominal Wall'), ('vasc', 'Abdominal Vasculature')]
+import sys
+FILES = [('neck', 'Face and Neck'), ('gi', 'GI Tract and Abdominal Wall'), ('vasc', 'Abdominal Vasculature'), ('adrenal', 'Adrenal Glands')]
+# `python gen_final.py adrenal` regenerates just that quiz and replaces its section in final.json
+ONLY = sys.argv[1:]
 
 def parse(path):
     qs = []
@@ -46,12 +49,17 @@ async def solve(section, qs):
     raise SystemExit(f'failed {section}')
 
 async def main():
-    parsed = [(sec, parse(f'/tmp/final/{f}.txt')) for f, sec in FILES]
+    parsed = [(sec, parse(f'/tmp/final/{f}.txt')) for f, sec in FILES if not ONLY or f in ONLY]
     for sec, qs in parsed:
         bad = [q for q in qs if len(q['options']) < 2]
         print(sec, len(qs), 'questions', 'bad', len(bad))
     outs = await asyncio.gather(*[solve(sec, qs) for sec, qs in parsed])
-    res = [q for o in outs for q in o]
+    new = [q for o in outs for q in o]
+    for q in new:
+        q['explanations'] = [re.sub(r'^(In)?[Cc]orrect[.:,!]?\s*[-–—]?\s*', '', e) for e in q['explanations']]
+    keep = json.load(open('/app/frontend/src/data/final.json')) if ONLY else []
+    done = {q['section'] for q in new}
+    res = [q for q in keep if q['section'] not in done] + new
     json.dump(res, open('/app/frontend/src/data/final.json', 'w'), ensure_ascii=False, indent=0)
     print('total', len(res))
 

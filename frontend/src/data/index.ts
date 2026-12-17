@@ -1,6 +1,7 @@
 import { adrenal } from "./adrenal";
 import { biliary } from "./biliary";
 import bookExplanations from "./bookExplanations.json";
+import finalQuiz from "./final.json";
 import bookQuestions from "./bookQuestions.json";
 import detailedNotes from "./detailedNotes.json";
 import { chest } from "./chest";
@@ -44,6 +45,7 @@ function build(raw: RawTopic): Topic {
     flashcards,
     quiz: [
       ...raw.quiz.map((q, i) => ({ id: `${t}-q${i + 1}`, topicId: t, ...q, source: "guide" as const })),
+      ...classQuiz(t),
       ...((bookQuestions as Record<string, { q: string; options: string[]; answer: number; n: number; image?: string }[]>)[t] ?? []).map((q) => ({
         id: `${t}-b${q.n}`,
         topicId: t,
@@ -59,6 +61,22 @@ function build(raw: RawTopic): Topic {
     imageCount: m.sectionImages.length,
   };
 }
+
+// Class quiz questions (from the final exam review files) that also belong in a chapter's own quiz.
+const CLASS_QUIZ_TOPIC: Record<string, string> = { "Adrenal Glands": "adrenal" };
+const classQuiz = (t: string) =>
+  (finalQuiz as { section: string; q: string; options: string[]; answer: number; explanations: string[] }[])
+    .filter((q) => CLASS_QUIZ_TOPIC[q.section] === t)
+    .map((q, i) => ({
+      id: `${t}-c${i + 1}`,
+      topicId: t,
+      q: q.q,
+      options: q.options,
+      answer: q.answer,
+      explanation: q.explanations[q.answer],
+      optionExplanations: q.explanations,
+      source: "guide" as const,
+    }));
 
 // Ordered by textbook chapter number.
 export const topics: Topic[] = [overview, liver, gallbladder, biliary, pancreas, spleen, urinary, adrenal, vasculature, gi, chest, neck, male, msk].map(build);

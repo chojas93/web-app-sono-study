@@ -97,7 +97,7 @@ export default function Home() {
           <Ionicons name="ribbon" size={24} color={colors.brandPrimary} />
           <View style={{ flex: 1 }}>
             <Text style={styles.weakTitle}>Final Exam Review</Text>
-            <Text style={styles.weakSub}>Face and neck, GI tract and abdominal vasculature, with why each answer is right or wrong</Text>
+            <Text style={styles.weakSub}>Face and neck, GI tract, abdominal vasculature and adrenal glands, with why each answer is right or wrong</Text>
           </View>
           <Ionicons name="chevron-forward" size={22} color={colors.muted} />
         </PressableScale>

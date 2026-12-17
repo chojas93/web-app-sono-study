@@ -1358,5 +1358,260 @@
 "Wrong: the SMV is vascular and usually right of the SMA, not a typical mimic of the pancreatic duct.",
 "Wrong: the celiac trunk is a short anterior aortic branch and does not mimic the pancreatic duct on transverse pancreatic imaging."
 ]
+},
+{
+"section": "Adrenal Glands",
+"q": "Which adrenal lesion typically presents as a round, hypoechoic mass with posterior enhancement on ultrasound?",
+"options": [
+"Myelolipoma",
+"Adenoma",
+"Pheochromocytoma",
+"Hemangioma"
+],
+"answer": 2,
+"explanations": [
+"Myelolipoma is usually markedly echogenic because it contains macroscopic fat, not typically a simple round hypoechoic mass with posterior enhancement.",
+"Adrenal adenoma is often small and may be iso- to hypoechoic, but posterior enhancement is not the classic defining appearance.",
+"Pheochromocytoma commonly appears as a round solid hypoechoic adrenal mass and may show posterior enhancement due to its cellular vascular nature.",
+"Adrenal hemangioma is rare and more often heterogeneous or complex, frequently with calcifications, rather than a typical simple hypoechoic enhancing mass."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "Which adrenal pathology is most likely to occur in neonates following a difficult delivery?",
+"options": [
+"Adrenal hemorrhage",
+"Cortical carcinoma",
+"Myelolipoma",
+"Adenoma"
+],
+"answer": 0,
+"explanations": [
+"Adrenal hemorrhage is classically seen in neonates after birth trauma, difficult delivery, hypoxia, or sepsis and is a well-known neonatal adrenal lesion.",
+"Cortical carcinoma is rare and primarily an adult malignancy, not a typical lesion related to difficult neonatal delivery.",
+"Myelolipoma is a benign fat-containing tumor of adults and is not associated with neonatal birth trauma.",
+"Adrenal adenoma is uncommon in neonates and has no characteristic association with difficult delivery."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "The right adrenal gland is located in which relation to the IVC?",
+"options": [
+"Posterior",
+"Anterior",
+"Medial",
+"Lateral"
+],
+"answer": 3,
+"explanations": [
+"The right adrenal gland is not posterior to the IVC; its classic sonographic relationship is adjacent and superior to the upper pole of the right kidney.",
+"The gland is not anterior to the IVC in standard anatomy; the IVC is a key medial landmark for the right adrenal.",
+"The right adrenal gland is not medial to the IVC; the IVC lies medial to the gland.",
+"The right adrenal gland lies lateral to the IVC, which helps identify it sonographically in the suprarenal region."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "What is the most specific ultrasound feature of adrenal cortical carcinoma?",
+"options": [
+"Hypoechoic with smooth margins",
+"Heterogeneous with irregular borders",
+"Anechoic with posterior enhancement",
+"Isoechoic with thin capsule"
+],
+"answer": 1,
+"explanations": [
+"Smooth margins and uniform hypoechogenicity are more consistent with a benign lesion and are not the most specific features of cortical carcinoma.",
+"Adrenal cortical carcinoma is typically large, heterogeneous from necrosis/hemorrhage, and has irregular borders, making this the best ultrasound description.",
+"An anechoic lesion with posterior enhancement describes a cystic lesion, not adrenal cortical carcinoma.",
+"Isoechoic appearance with a thin capsule is not a characteristic or specific pattern for adrenal cortical carcinoma."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "Bilateral adrenal enlargement with preserved shape is most consistent with:",
+"options": [
+"Metastasis",
+"Adrenal hyperplasia",
+"Cortical carcinoma",
+"Pheochromocytoma"
+],
+"answer": 1,
+"explanations": [
+"Metastases often appear as focal masses and may be bilateral, but they usually distort the glands rather than cause uniform enlargement with preserved shape.",
+"Adrenal hyperplasia classically causes bilateral adrenal enlargement while maintaining the gland’s overall adreniform shape.",
+"Cortical carcinoma is typically a unilateral large destructive mass, not symmetric bilateral enlargement with preserved shape.",
+"Pheochromocytoma is usually a focal medullary mass rather than diffuse bilateral adrenal enlargement preserving morphology."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "Which sonographic appearance is typical of adrenal cyst?",
+"options": [
+"Hypoechoic solid mass",
+"Anechoic thin-walled lesion",
+"Complex lesion with debris",
+"Hyperechoic lesion with shadowing"
+],
+"answer": 1,
+"explanations": [
+"A hypoechoic solid mass suggests a solid tumor, not a simple adrenal cyst.",
+"An adrenal cyst typically appears as an anechoic, thin-walled lesion with posterior acoustic enhancement.",
+"A complex lesion with debris suggests hemorrhagic or infected cyst, abscess, or necrotic mass rather than the typical simple cyst appearance.",
+"A hyperechoic lesion with shadowing suggests calcification or fat-containing pathology, not a simple cyst."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "Which feature helps differentiate myelolipoma from adenoma on ultrasound?",
+"options": [
+"Echogenicity",
+"Posterior shadowing",
+"Vascularity",
+"Calcification pattern"
+],
+"answer": 0,
+"explanations": [
+"Myelolipoma is usually echogenic because of fat, whereas adenoma is more often relatively hypoechoic or less conspicuously echogenic, making echogenicity the key differentiator on ultrasound.",
+"Posterior shadowing is not a typical reliable distinguishing feature between myelolipoma and adenoma.",
+"Vascularity is not the primary classic ultrasound feature used to separate myelolipoma from adenoma.",
+"Calcification pattern is not the usual distinguishing sonographic criterion between these two lesions."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "What is the most likely diagnosis in a hypertensive patient with a solid adrenal mass and episodic headaches?",
+"options": [
+"Adenoma",
+"Myelolipoma",
+"Pheochromocytoma",
+"Hemorrhage"
+],
+"answer": 2,
+"explanations": [
+"Adenoma may secrete cortisol or aldosterone, but episodic headaches with hypertension strongly suggest catecholamine excess instead.",
+"Myelolipoma is usually nonfunctioning and often discovered incidentally; it does not classically cause episodic hypertensive symptoms.",
+"Pheochromocytoma is the classic adrenal medullary tumor causing episodic headaches, hypertension, and a solid adrenal mass.",
+"Hemorrhage can cause pain or mass effect but does not typically present with episodic headaches and catecholamine-related hypertension."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "Which adrenal lesion may demonstrate fat-fluid levels on ultrasound?",
+"options": [
+"Myelolipoma",
+"Adenoma",
+"Cyst",
+"Abscess"
+],
+"answer": 0,
+"explanations": [
+"Myelolipoma contains fat and hematopoietic tissue, so fat-fluid levels may be seen, especially with hemorrhagic components.",
+"Adenoma does not contain macroscopic fat and is not expected to demonstrate fat-fluid levels on ultrasound.",
+"A simple adrenal cyst contains fluid only and would not produce a fat-fluid level.",
+"An abscess may contain debris or gas-fluid levels, but fat-fluid levels are not characteristic."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "Which adrenal tumor most commonly secretes cortisol?",
+"options": [
+"Adenoma",
+"Pheochromocytoma",
+"Neuroblastoma",
+"Myelolipoma"
+],
+"answer": 0,
+"explanations": [
+"An adrenal cortical adenoma is a common functioning adrenal tumor and may secrete cortisol, producing Cushing syndrome.",
+"Pheochromocytoma arises from the adrenal medulla and typically secretes catecholamines, not cortisol.",
+"Neuroblastoma is a pediatric neural crest tumor and is not the adrenal tumor most commonly associated with cortisol secretion.",
+"Myelolipoma is a benign nonfunctioning fat-containing lesion and does not commonly secrete cortisol."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "Which age group is most affected by adrenal neuroblastoma?",
+"options": [
+"Neonates",
+"Children under 5 years",
+"Adults over 40",
+"Elderly"
+],
+"answer": 1,
+"explanations": [
+"Neonates can develop adrenal hemorrhage, but neuroblastoma most commonly affects slightly older infants and young children rather than neonates specifically.",
+"Adrenal neuroblastoma most commonly occurs in children under 5 years, especially in infancy and early childhood.",
+"Adults over 40 are not the primary population for neuroblastoma, which is predominantly a pediatric malignancy.",
+"The elderly are not the typical age group for adrenal neuroblastoma."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "Which adrenal mass may cause elevated catecholamines and hypertension?",
+"options": [
+"Adenoma",
+"Pheochromocytoma",
+"Cyst",
+"Hyperplasia"
+],
+"answer": 1,
+"explanations": [
+"Adenoma may be functioning, but elevated catecholamines with hypertension specifically points away from cortical adenoma.",
+"Pheochromocytoma is a catecholamine-secreting adrenal medullary tumor classically associated with hypertension.",
+"An adrenal cyst is nonfunctioning and would not cause elevated catecholamines.",
+"Hyperplasia may affect cortical hormone production, but catecholamine excess is not its classic feature."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "Which condition causes adrenal calcifications with gland atrophy?",
+"options": [
+"Tuberculosis",
+"Metastasis",
+"Cyst",
+"Carcinoma"
+],
+"answer": 0,
+"explanations": [
+"Tuberculosis can cause adrenal calcifications and eventual gland destruction with atrophy, a classic chronic imaging pattern.",
+"Metastases may enlarge the glands but do not classically produce calcified atrophic adrenals.",
+"A cyst may calcify in its wall occasionally, but gland atrophy with calcification is not the typical pattern.",
+"Carcinoma may calcify rarely, but adrenal atrophy with calcifications is much more characteristic of prior granulomatous infection such as tuberculosis."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "Which structure lies medial to the left adrenal gland?",
+"options": [
+"Pancreas",
+"Aorta",
+"Spleen",
+"Left kidney"
+],
+"answer": 1,
+"explanations": [
+"The pancreas is anterior to the left adrenal region, not the main medial structure.",
+"The aorta lies medial to the left adrenal gland and is an important sonographic landmark on the left side.",
+"The spleen is lateral and superior to the left adrenal region, not medial.",
+"The left kidney lies inferior and lateral to the left adrenal gland rather than medial."
+]
+},
+{
+"section": "Adrenal Glands",
+"q": "Which is the most common site for adrenal metastasis on ultrasound?",
+"options": [
+"Left gland",
+"Right gland",
+"Bilateral equally",
+"Variable"
+],
+"answer": 2,
+"explanations": [
+"The left gland can be involved by metastases, but there is no strong sonographic rule making it the most common side alone.",
+"The right gland can be involved, but adrenal metastases commonly affect both glands.",
+"Adrenal metastases are frequently bilateral, making bilateral involvement the best answer.",
+"Although many primaries can metastasize variably, the classic pattern is often bilateral adrenal metastases rather than an undefined variable single-site preference."
+]
 }
 ]
